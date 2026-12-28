@@ -298,14 +298,14 @@ section+section{padding-top:clamp(32px,4.6vw,60px)}
   font-size:clamp(4.2rem,23vw,11rem);line-height:.86;letter-spacing:-.01em;z-index:1;
   color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
 .op-bigname span{display:block}
-.op-cut{position:relative;z-index:2;height:100%;max-height:52vh;width:auto;object-fit:contain;object-position:bottom;
+.op-cut{position:relative;z-index:2;height:100%;max-height:min(43vh,44svh);width:auto;object-fit:contain;object-position:bottom;
   filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}
-.op-foot{position:relative;z-index:3;padding:0 clamp(18px,5vw,40px) clamp(22px,6vw,34px);
+.op-foot{position:relative;z-index:3;padding:0 clamp(18px,5vw,40px) clamp(14px,4vw,26px);
   background:linear-gradient(to top,rgba(10,8,7,.92),rgba(10,8,7,0) 100%)}
 .op-name2{margin:0 0 6px;font-family:var(--f-b);font-weight:700;letter-spacing:.02em;
   font-size:clamp(1.5rem,6.4vw,2.1rem);color:#fff}
 .op-lede{margin:0 0 16px;max-width:34ch;font-size:clamp(.9rem,2.6vw,1rem);line-height:1.6;color:rgba(255,255,255,.82)}
-.op-actions{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.op-actions{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}
 .op-actions .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45)}
 .op-social{display:flex;gap:9px}
 .op-social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;
@@ -323,6 +323,9 @@ section+section{padding-top:clamp(32px,4.6vw,60px)}
 .menu{position:fixed;inset:0;z-index:80;background:rgba(10,7,6,.97);display:grid;place-content:center;gap:6px;
   opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .menu.on{opacity:1;visibility:visible}
+.menu-tools{display:flex;gap:12px;justify-content:center;margin-top:22px}
+.mtool{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);
+  color:#fff;font-size:.95rem;font-weight:600;display:grid;place-items:center}
 .menu a{font-family:var(--f-d);font-size:clamp(1.5rem,7vw,2.4rem);color:#fff;padding:10px 4px;text-align:center}
 .menu a:hover{color:var(--rose)}
 .menu-x{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;
@@ -379,6 +382,10 @@ section+section::before{content:"";position:absolute;inset-inline:clamp(18px,5vw
   <a href="#services" data-ar="الخدمات" data-en="Services">Services</a>
   <a href="#gallery" data-ar="صور" data-en="Photos">Photos</a>
   <a href="#contact" data-ar="تواصل" data-en="Contact">Contact</a>
+  <div class="menu-tools">
+    <button class="mtool" id="langBtn" aria-label="Language"><span id="langTxt">ع</span></button>
+    <button class="mtool" id="themeBtn" aria-label="Theme"><span id="themeIco">☀</span></button>
+  </div>
 </div>
 
 
@@ -549,13 +556,13 @@ function applyLang(l){
   document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-ar]').forEach(el=>{el.textContent=el.dataset[l]});
   document.querySelectorAll('[data-html-ar]').forEach(el=>{el.innerHTML=el.dataset[l==='ar'?'htmlAr':'htmlEn']});
-  $('#langTxt').textContent=l==='ar'?'EN':'ع';
+  const lt=$('#langTxt'); if(lt)lt.textContent=l==='ar'?'EN':'ع';
 }
-$('#langBtn').onclick=()=>applyLang(LANG==='ar'?'en':'ar');
+const lb=$('#langBtn'); if(lb)lb.onclick=()=>applyLang(LANG==='ar'?'en':'ar');
 
 // theme
-function applyTheme(t){THEME=t;document.documentElement.dataset.theme=t;$('#themeIco').textContent=t==='dark'?'☀':'☾';}
-$('#themeBtn').onclick=()=>applyTheme(THEME==='dark'?'light':'dark');
+function applyTheme(t){THEME=t;document.documentElement.dataset.theme=t;const ti=$('#themeIco');if(ti)ti.textContent=t==='dark'?'☀':'☾';}
+const tb=$('#themeBtn'); if(tb)tb.onclick=()=>applyTheme(THEME==='dark'?'light':'dark');
 
 // filters
 $('#filters').addEventListener('click',e=>{

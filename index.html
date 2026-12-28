@@ -340,6 +340,13 @@ html[data-theme="light"] .i-sun{display:none}
 html[lang="ar"] .op-name{line-height:1;letter-spacing:0}
 html[lang="ar"] .op-name span:first-child{font-size:clamp(2.6rem,15.4vw,7rem)}
 html[lang="ar"] .op-name span:last-child{font-size:clamp(1.15rem,6.2vw,2.5rem);letter-spacing:0}
+.op-big{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);
+  width:100%;text-align:center;pointer-events:none;user-select:none;
+  font-family:var(--f-d);color:rgba(251,244,234,.94);line-height:.78;
+  font-size:clamp(6rem,33vw,21rem);letter-spacing:-.035em;white-space:nowrap;
+  text-shadow:0 6px 60px rgba(0,0,0,.5)}
+html[lang="ar"] .op-big{font-family:var(--f-ar-d);letter-spacing:0;line-height:1;
+  font-size:clamp(7rem,44vw,25rem)}
 .op-cut{position:absolute;z-index:3;max-width:none;max-height:none;object-fit:contain;object-position:bottom;
   left:calc(50% - var(--fw) / 2 + var(--fw) * 0.07105);top:calc(var(--fw) * 0.031575);
   width:calc(var(--fw) * 0.7605);height:calc(var(--fw) * 1.218425)}
@@ -459,9 +466,9 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
 <section class="opening" id="home">
   <div class="op-stage">
     <div class="op-frame">
-      <img class="op-photo" src="assets/p/09.jpg" alt="" aria-hidden="true" width="760" height="950" fetchpriority="high">
+      <img class="op-photo" src="assets/p/hero-2x.jpg" alt="" aria-hidden="true" width="1520" height="1900" fetchpriority="high">
     </div>
-    <div class="op-name" aria-hidden="true"><span data-ar="يُمنى" data-en="Yomna">Yomna</span><span data-ar="أيمن" data-en="Ayman">Ayman</span></div>
+    <div class="op-big" aria-hidden="true"><span data-ar="يُمنى" data-en="Yomna">Yomna</span></div>
     <img class="op-cut" src="assets/p/cutout.webp" alt="Yomna Ayman" width="578" height="926" fetchpriority="high">
   </div>
   <div class="op-scrim" aria-hidden="true"></div>

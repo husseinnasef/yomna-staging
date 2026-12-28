@@ -515,7 +515,7 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
 <section id="voiceover">
   <div class="shead">
     <h2 data-ar="فويس أوفر" data-en="Voice-over">Voice-over</h2>
-    <p data-ar="من صفحة الفويس أوفر بتاعتها: إعلان موشن جرافيك، إعلان عقاري، وإعلان قهوة." data-en="From her voice-over page: an animated explainer, a property ad and a coffee ad.">Voice-over</p>
+    <p data-ar="من صفحة الفويس أوفر بتاعتها: إعلانات مطاعم وعقارات وقهوة، وحكايات قصيرة." data-en="From her voice-over page: restaurant, property and coffee ads, plus short stories.">Voice-over</p>
     <span class="rule"></span>
   </div>
   <div class="vo-grid">
@@ -718,7 +718,7 @@ document.getElementById('audios').addEventListener('click',e=>{
 voAudio.addEventListener('ended',()=>{document.querySelectorAll('.audio').forEach(a=>a.classList.remove('on'));});
 document.getElementById('voVids').addEventListener('click',e=>{
   const c=e.target.closest('.card'); if(!c)return;
-  const id=c.dataset.vo; openVideo('vo/'+id, 'Voice-over');
+  const id=c.dataset.vo; const cp=c.querySelector('.cap'); openVideo('vo/'+id, cp?cp.textContent:'Voice-over');
 });
 </script>
 </body>

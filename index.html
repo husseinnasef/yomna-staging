@@ -345,12 +345,12 @@ html[lang="ar"] .op-name span:last-child{font-size:clamp(1.05rem,5vw,2.3rem);let
   width:calc(var(--fw) * 0.7605);height:calc(var(--fw) * 1.218425)}
 .op-scrim{position:absolute;inset:0;z-index:4;pointer-events:none;
   background:linear-gradient(to bottom,rgba(8,6,5,.66) 0%,rgba(8,6,5,.18) 16%,rgba(8,6,5,0) 30%),
-             linear-gradient(to top,rgba(8,6,5,.97) 0%,rgba(8,6,5,.9) 18%,rgba(8,6,5,.55) 36%,rgba(8,6,5,.12) 56%,rgba(8,6,5,0) 72%)}
+             linear-gradient(to top,rgba(8,6,5,.97) 0%,rgba(8,6,5,.93) 22%,rgba(8,6,5,.74) 42%,rgba(8,6,5,.34) 60%,rgba(8,6,5,0) 78%)}
 .op-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;
   padding:0 clamp(18px,5vw,48px) clamp(18px,3.6vh,34px);text-align:start;max-width:640px}
 .op-kicker{margin:0 0 8px;padding:0;font-family:var(--f-en);font-size:.6rem;letter-spacing:.24em;
   text-transform:uppercase;color:rgba(251,244,234,.72)}
-.op-name2{margin:0 0 10px;font-family:var(--f-en-alt);font-weight:400;font-size:clamp(1.7rem,7vw,2.6rem);
+.op-name2{margin:0 0 10px;font-family:var(--f-en-alt);font-weight:400;font-size:clamp(1.9rem,7.8vw,2.9rem);
   letter-spacing:.005em;color:#fff;line-height:1.05}
 html[lang="ar"] .op-name2{font-family:var(--f-ar-d);line-height:1.25}
 .op-lede{margin:0 0 16px;max-width:36ch;font-size:clamp(.88rem,2.6vw,1rem);line-height:1.6;
@@ -362,6 +362,11 @@ html[lang="ar"] .op-name2{font-family:var(--f-ar-d);line-height:1.25}
   border:1px solid rgba(255,255,255,.3);background:rgba(18,13,11,.34);transition:.3s}
 .op-social a:hover{background:#fff;color:#171210;border-color:#fff}
 .op-social svg{width:16px;height:16px}
+/* Arabic never carries tracking: it breaks the letter joins */
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,
+html[lang="ar"] p,html[lang="ar"] a,html[lang="ar"] span,html[lang="ar"] button,
+html[lang="ar"] li,html[lang="ar"] b,html[lang="ar"] em,html[lang="ar"] small,
+html[lang="ar"] figcaption{letter-spacing:0}
 /* the header sits on the photo at the top: always light there */
 body.at-top .top .brand,body.at-top .top nav a,
 html[data-theme="light"] body.at-top .top .brand,html[data-theme="light"] body.at-top .top nav a{color:#fbf4ea}

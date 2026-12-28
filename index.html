@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yomna Ayman — UGC Creator, Model & Voice-over</title>
-<meta name="description" content="يُمنى أيمن — صانعة محتوى UGC وموديل محترفة. ستوديو في البيت مجهّز لتصوير فيديو وصور بجودة عالية لمنتجات البراندات.">
+<meta name="description" content="يُمنى أيمن، صانعة محتوى UGC وموديل محترفة. ستوديو في البيت مجهّز لتصوير فيديو وصور بجودة عالية لمنتجات البراندات.">
 <meta property="og:title" content="Yomna Ayman — UGC Creator, Model & Voice-over">
 <meta property="og:image" content="assets/p/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700;800&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#17120f; --ink-2:#211a16; --cream:#f3ece2; --cream-2:#e6dccd;
@@ -19,8 +19,8 @@
   --card:rgba(255,255,255,.035); --card-line:rgba(243,236,226,.10);
   --shadow:0 30px 80px -40px rgba(0,0,0,.9);
   --r:22px; --maxw:1180px;
-  --f-ar:"IBM Plex Sans Arabic",system-ui,sans-serif; --f-ar-d:"El Messiri","Alexandria","IBM Plex Sans Arabic",sans-serif;
-  --f-en:"Rubik",system-ui,sans-serif; --f-en-d:"Alexandria","Rubik",sans-serif; --f-en-alt:"Fraunces",Georgia,serif;
+  --f-ar:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif; --f-ar-d:"Amiri","Tajawal",serif;
+  --f-en:"Manrope",system-ui,sans-serif; --f-en-d:"Instrument Serif",Georgia,serif; --f-en-alt:"Instrument Serif",Georgia,serif;
   --f-d:var(--f-ar-d); --f-b:var(--f-ar);
 }
 html[data-theme="light"]{
@@ -275,10 +275,17 @@ body.at-top .fab{opacity:0;transform:scale(.6);pointer-events:none}
 @keyframes eq{from{height:5px}to{height:22px}}
 .audio .t{font-size:.78rem;color:var(--muted);min-width:34px;text-align:end}
 .audio .lab{font-size:.9rem}
+.vo-groups{display:grid;gap:clamp(24px,4vw,38px)}
+.vo-gh{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-family:var(--f-d);
+  font-size:clamp(1.15rem,3.6vw,1.5rem);font-weight:600;color:var(--fg);letter-spacing:.01em;line-height:1.2}
+.vo-gh em{font-family:var(--f-en);font-style:normal;font-size:.62rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted)}
+.vo-gh i{flex:1;height:1px;background:var(--line);display:block;min-width:24px}
 .vo-vids{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(max-width:760px){.vo-vids>:last-child:nth-child(odd){grid-column:1/-1}}
-.vo-vids .card .shot{aspect-ratio:16/9}
-.vo-vids .card .cap{font-size:.78rem}
+@media(min-width:700px){.vo-vids{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(max-width:699px){.vo-vids>:last-child:nth-child(odd){grid-column:1/-1}}
+.vo-vids .card .shot{aspect-ratio:4/5}
+.vo-vids .card .cap{font-size:.78rem;-webkit-line-clamp:1}
 
 /* tighter seams: no dead band between sections */
 section+section{padding-top:clamp(32px,4.6vw,60px)}
@@ -314,59 +321,60 @@ html[data-theme="light"] .i-sun{display:none}
   .top .tools{margin-inline-start:auto}
 }
 
-/* opening: the photograph keeps its own background, the name sits inside it, she is cut on top */
-.opening{position:relative;display:flex;flex-direction:column;min-height:100svh;max-width:none;margin:0;
-  padding:clamp(84px,10vh,104px) 0 10px;background:var(--bg)}
-.op-visual{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:760/950;overflow:hidden;
-  border-radius:0 0 26px 26px;background:#1a1310}
-.op-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
-  filter:brightness(.66) saturate(.94) contrast(1.04)}
-.op-name{position:absolute;inset:0;z-index:1;pointer-events:none;
-  font-family:var(--f-d);font-weight:700;letter-spacing:-.012em;line-height:.95;color:#f8f0e4;
-  text-shadow:0 2px 26px rgba(0,0,0,.5);font-size:clamp(2rem,11.4vw,3.5rem)}
-.op-name span{position:absolute;white-space:nowrap}
-.op-name span:first-child{top:6%;inset-inline-start:4%}
-.op-name span:last-child{bottom:6%;inset-inline-start:5%;font-size:.62em;letter-spacing:.06em;opacity:.95}
-html[lang="ar"] .op-name span:last-child{letter-spacing:0;font-size:.66em}
-html[lang="ar"] .op-name{letter-spacing:0;font-size:clamp(1.9rem,10.4vw,3.2rem);line-height:1.05}
-.op-cut{position:absolute;left:7.105%;top:2.526%;width:76.05%;height:97.474%;max-height:none;z-index:2;
+/* opening: the photograph owns the viewport, the name sits inside it, she is cut on top */
+.opening{position:relative;max-width:none;margin:0;padding:0;height:100svh;min-height:540px;
+  overflow:hidden;background:#0d0908;isolation:isolate}
+.op-stage{position:absolute;inset:0;overflow:hidden}
+.op-frame{position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:max(100%,calc(100svh * 0.8));aspect-ratio:760/950;z-index:1}
+.op-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:brightness(.74) saturate(.96) contrast(1.03)}
+.op-name{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fbf4ea;
+  font-family:var(--f-d);line-height:.88;letter-spacing:-.02em;
+  text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.op-name span{position:absolute;white-space:nowrap;display:block}
+.op-name span:first-child{top:6.5%;inset-inline-start:5.2%;font-size:clamp(2.6rem,13.6vw,7rem)}
+.op-name span:last-child{top:20.5%;inset-inline-start:6.6%;font-size:clamp(1.15rem,5.4vw,2.6rem);
+  letter-spacing:.02em;opacity:.92}
+html[lang="ar"] .op-name{line-height:1;letter-spacing:0}
+html[lang="ar"] .op-name span:first-child{font-size:clamp(2.3rem,12vw,6.2rem)}
+html[lang="ar"] .op-name span:last-child{font-size:clamp(1.05rem,5vw,2.3rem);letter-spacing:0}
+.op-cut{position:absolute;left:7.105%;top:2.526%;width:76.05%;height:97.474%;max-height:none;z-index:3;
   object-fit:contain;object-position:bottom}
-.op-foot{position:relative;z-index:3;max-width:560px;margin:0 auto;width:100%;
-  padding:14px clamp(18px,5vw,40px) 0;text-align:center}
-.op-kicker{margin:0 0 6px;padding:0;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;
-  color:rgba(243,236,226,.62);white-space:normal}
-.op-name2{margin:0 0 10px;font-family:var(--f-en-alt);font-weight:500;font-size:clamp(1.55rem,6.2vw,2.3rem);
-  letter-spacing:.01em;color:#fff;line-height:1.1}
-html[lang="ar"] .op-name2{font-family:var(--f-ar-d);font-weight:700;letter-spacing:0;line-height:1.3}
-.op-lede{margin:0 auto 14px;max-width:34ch;font-size:clamp(.88rem,2.5vw,.98rem);line-height:1.6;
-  color:rgba(243,236,226,.78)}
-.op-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:12px}
-.op-actions .btn.ghost{color:#fff;border-color:rgba(255,255,255,.42)}
-.op-social{display:flex;gap:9px;justify-content:center}
+.op-scrim{position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(8,6,5,.66) 0%,rgba(8,6,5,.18) 16%,rgba(8,6,5,0) 30%),
+             linear-gradient(to top,rgba(8,6,5,.97) 0%,rgba(8,6,5,.9) 18%,rgba(8,6,5,.55) 36%,rgba(8,6,5,.12) 56%,rgba(8,6,5,0) 72%)}
+.op-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;
+  padding:0 clamp(18px,5vw,48px) clamp(18px,3.6vh,34px);text-align:start;max-width:640px}
+.op-kicker{margin:0 0 8px;padding:0;font-family:var(--f-en);font-size:.6rem;letter-spacing:.24em;
+  text-transform:uppercase;color:rgba(251,244,234,.72)}
+.op-name2{margin:0 0 10px;font-family:var(--f-en-alt);font-weight:400;font-size:clamp(1.7rem,7vw,2.6rem);
+  letter-spacing:.005em;color:#fff;line-height:1.05}
+html[lang="ar"] .op-name2{font-family:var(--f-ar-d);line-height:1.25}
+.op-lede{margin:0 0 16px;max-width:36ch;font-size:clamp(.88rem,2.6vw,1rem);line-height:1.6;
+  color:rgba(251,244,234,.82)}
+.op-actions{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.op-actions .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
+.op-social{display:flex;gap:9px}
 .op-social a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;
-  border:1px solid rgba(255,255,255,.28);background:rgba(18,13,11,.32);transition:.3s}
+  border:1px solid rgba(255,255,255,.3);background:rgba(18,13,11,.34);transition:.3s}
 .op-social a:hover{background:#fff;color:#171210;border-color:#fff}
 .op-social svg{width:16px;height:16px}
-html[data-theme="light"] .op-kicker{color:rgba(40,28,22,.58)}
-html[data-theme="light"] .op-name2{color:#1b1512}
-html[data-theme="light"] .op-lede{color:rgba(27,21,18,.74)}
-html[data-theme="light"] .op-actions .btn.ghost{color:#1b1512;border-color:rgba(27,21,18,.26)}
-html[data-theme="light"] .op-social a{color:#1b1512;border-color:rgba(27,21,18,.14);background:rgba(255,255,255,.6)}
-html[data-theme="light"] .op-social a:hover{background:#1b1512;color:#fff;border-color:#1b1512}
+/* the header sits on the photo at the top: always light there */
+body.at-top .top .brand,body.at-top .top nav a,
+html[data-theme="light"] body.at-top .top .brand,html[data-theme="light"] body.at-top .top nav a{color:#fbf4ea}
+html[data-theme="light"] body.at-top .top .ntool{color:#fbf4ea;border-color:rgba(255,255,255,.34)}
 @media(min-width:900px){
-  .opening{display:grid;grid-template-columns:1fr 1.02fr;align-items:center;
-    gap:clamp(24px,4vw,60px);max-width:var(--maxw);margin:0 auto;
-    padding:clamp(104px,12vh,132px) clamp(18px,5vw,40px) clamp(26px,4vw,48px);min-height:92svh}
-  .op-visual{order:2;max-width:100%;border-radius:26px}
-  .op-name{font-size:clamp(2.6rem,4.6vw,4rem)}
-  html[lang="ar"] .op-name{font-size:clamp(2.4rem,4.2vw,3.6rem)}
-  .op-foot{order:1;max-width:none;padding:0;text-align:start}
-  .op-kicker{margin-bottom:10px}
-  .op-name2{font-size:clamp(2rem,3.6vw,3.1rem)}
-  .op-lede{margin-inline:0;font-size:clamp(.95rem,1.5vw,1.06rem);max-width:38ch}
-  .op-actions,.op-social{justify-content:flex-start}
-  .op-actions{margin-bottom:16px}
+  .op-foot{max-width:760px;padding:0 clamp(28px,6vw,72px) clamp(30px,5vh,54px)}
+  .op-kicker{font-size:.66rem;letter-spacing:.28em;margin-bottom:12px}
+  .op-name2{font-size:clamp(2.2rem,3.6vw,3.4rem);margin-bottom:14px}
+  .op-lede{font-size:clamp(.95rem,1.2vw,1.1rem);max-width:44ch;margin-bottom:22px}
+  .op-actions{margin-bottom:18px}
   .op-social a{width:42px;height:42px}
+  .op-name span:first-child{font-size:clamp(4rem,7.6vw,8rem);top:7%}
+  .op-name span:last-child{font-size:clamp(1.6rem,2.6vw,3rem);top:23%}
+  html[lang="ar"] .op-name span:first-child{font-size:clamp(3.4rem,6.4vw,6.6rem)}
+  html[lang="ar"] .op-name span:last-child{font-size:clamp(1.5rem,2.4vw,2.7rem)}
 }
 
 /* softer section seams */
@@ -376,10 +384,10 @@ section+section::before{content:"";position:absolute;inset-inline:clamp(18px,5vw
 
 /* type scale: display / section title / quote / card caption / eyebrow, used with intent */
 .shead{margin-bottom:clamp(20px,3.2vw,34px);gap:14px}
-.shead h2{font-size:clamp(2rem,7vw,3.35rem);line-height:1.04;letter-spacing:-.022em}
-html[lang="ar"] .shead h2{line-height:1.26;letter-spacing:0}
+.shead h2{font-size:clamp(2.2rem,7.6vw,3.7rem);line-height:1.02;letter-spacing:-.012em;font-weight:400}
+html[lang="ar"] .shead h2{line-height:1.28;letter-spacing:0;font-weight:700}
 .shead p{font-size:.9rem;line-height:1.6}
-.quote{font-size:clamp(1.3rem,4vw,1.95rem);line-height:1.5;letter-spacing:-.008em}
+.quote{font-size:clamp(1.35rem,4.2vw,2.1rem);line-height:1.42;letter-spacing:-.004em;font-weight:400}
 html[lang="ar"] .quote{line-height:1.7}
 .about .sub{font-size:.95rem;line-height:1.7}
 .svc h3{font-size:clamp(1.06rem,3.2vw,1.24rem);line-height:1.35}
@@ -390,7 +398,7 @@ html[lang="ar"] .quote{line-height:1.7}
 .chip{font-size:.76rem;letter-spacing:.02em;padding:6px 13px}
 .lnk b{font-size:.98rem}
 .lnk small{font-size:.78rem}
-.cbox h2{font-size:clamp(1.7rem,5.4vw,2.6rem);line-height:1.1}
+.cbox h2{font-size:clamp(1.9rem,5.8vw,2.9rem);line-height:1.06;font-weight:400}
 html[lang="ar"] .cbox h2{line-height:1.32}
 .marq span{font-size:clamp(1.05rem,3vw,1.5rem);letter-spacing:.01em}
 footer{font-size:.82rem}
@@ -441,15 +449,18 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
 
 <main>
 <section class="opening" id="home">
-  <div class="op-visual">
-    <img class="op-photo" src="assets/p/09.jpg" alt="" aria-hidden="true" width="760" height="950" fetchpriority="high">
-    <div class="op-name" aria-hidden="true"><span data-ar="يُمنى" data-en="Yomna">Yomna</span><span data-ar="أيمن" data-en="Ayman">Ayman</span></div>
-    <img class="op-cut" src="assets/p/cutout.webp" alt="Yomna Ayman" width="578" height="926" fetchpriority="high">
+  <div class="op-stage">
+    <div class="op-frame">
+      <img class="op-photo" src="assets/p/09.jpg" alt="" aria-hidden="true" width="760" height="950" fetchpriority="high">
+      <div class="op-name" aria-hidden="true"><span data-ar="يُمنى" data-en="Yomna">Yomna</span><span data-ar="أيمن" data-en="Ayman">Ayman</span></div>
+      <img class="op-cut" src="assets/p/cutout.webp" alt="Yomna Ayman" width="578" height="926" fetchpriority="high">
+    </div>
   </div>
+  <div class="op-scrim" aria-hidden="true"></div>
   <div class="op-foot">
     <p class="op-kicker" data-ar="صانعة محتوى UGC · موديل · فويس أوفر" data-en="UGC Creator · Model · Voice-over">UGC Creator · Model · Voice-over</p>
     <h1 class="op-name2"><span data-ar="يُمنى أيمن" data-en="Yomna Ayman">Yomna Ayman</span></h1>
-    <p class="op-lede" data-ar="ستوديو في البيت مجهّز لتصوير فيديو وصور بجودة عالية، وبحوّل المنتج لمحتوى كرييتف الناس بتقف عنده." data-en="A home studio built for high-quality photo and video, and a creative way to put a product in front of people who stop and watch.">A home studio built for high-quality photo and video, and a creative way to put a product in front of people who stop and watch.</p>
+    <p class="op-lede" data-ar="صانعة محتوى UGC وموديل محترفة. بقدّم المنتجات بشكل كرييتف، من الفكرة والسكريبت للتصوير والمونتاج." data-en="A UGC creator and professional model. I put products in front of people creatively, from the idea and the script to the shoot and the edit.">A UGC creator and professional model. I put products in front of people creatively, from the idea and the script to the shoot and the edit.</p>
     <div class="op-actions">
       <a class="btn primary" href="https://wa.me/201090815216" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-4.9-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.2.3 0 .5.2.4.8 1.3 1.6 2 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span data-ar="تواصل على واتساب" data-en="Message on WhatsApp">تواصل على واتساب</span></a>
       <a class="btn ghost" href="#work" data-ar="شوف الشغل" data-en="See the work">شوف الشغل</a>
@@ -474,7 +485,7 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
       <span class="tag">UGC · MODEL</span>
     </div>
     <div class="rv">
-      <p class="quote" data-html-ar="أنا <b>يُمنى أيمن</b> — صانعة محتوى <b>UGC</b> و<b>موديل محترفة</b>. عندي ستوديو في البيت مجهّز بأحدث التقنيات لتصوير صور وفيديوهات بجودة عالية. لو محتاج حد يقدّم منتجاتك بشكل كرييتف، أنا هنا أساعدك." data-html-en="I'm <b>Yomna Ayman</b> — a <b>UGC creator</b> and <b>professional model</b>. I have a home studio equipped with the latest technology for high-quality photo and video production. If you need someone to promote your products creatively, I'm here to help.">أنا <b>يُمنى أيمن</b> — صانعة محتوى <b>UGC</b> و<b>موديل محترفة</b>. عندي ستوديو في البيت مجهّز بأحدث التقنيات لتصوير صور وفيديوهات بجودة عالية. لو محتاج حد يقدّم منتجاتك بشكل كرييتف، أنا هنا أساعدك.</p>
+      <p class="quote" data-html-ar="أنا <b>يُمنى أيمن</b>، صانعة محتوى <b>UGC</b> و<b>موديل محترفة</b>. عندي ستوديو في البيت مجهّز بأحدث التقنيات لتصوير صور وفيديوهات بجودة عالية. لو محتاج حد يقدّم منتجاتك بشكل كرييتف، أنا هنا أساعدك." data-html-en="I'm <b>Yomna Ayman</b>, a <b>UGC creator</b> and <b>professional model</b>. I have a home studio equipped with the latest technology for high-quality photo and video production. If you need someone to promote your products creatively, I'm here to help.">أنا <b>يُمنى أيمن</b>، صانعة محتوى <b>UGC</b> و<b>موديل محترفة</b>. عندي ستوديو في البيت مجهّز بأحدث التقنيات لتصوير صور وفيديوهات بجودة عالية. لو محتاج حد يقدّم منتجاتك بشكل كرييتف، أنا هنا أساعدك.</p>
       <p class="sub" data-ar="بيوتي وفاشون ولايف ستايل ومنتجات، من الفكرة والسكريبت للتصوير والمونتاج، وبحوّل المنتج لمحتوى حقيقي بتصدّقه." data-en="Beauty, fashion, lifestyle and products, from the idea and the script to the shoot and the edit, turning a product into content people actually trust.">بيوتي وفاشون ولايف ستايل ومنتجات — من الفكرة والسكريبت للتصوير والمونتاج، وبحوّل المنتج لمحتوى حقيقي بتصدّقه.</p>
       <div class="chips">
         <span class="chip" data-ar="بيوتي" data-en="Beauty">بيوتي</span>
@@ -518,9 +529,16 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
     <p data-ar="من صفحة الفويس أوفر بتاعتها: إعلانات مطاعم وعقارات وقهوة، وحكايات قصيرة." data-en="From her voice-over page: restaurant, property and coffee ads, plus short stories.">Voice-over</p>
     <span class="rule"></span>
   </div>
-  <div class="vo-grid">
-    <div class="audios" id="audios"></div>
-    <div class="vo-vids" id="voVids"></div>
+  <div class="audios" id="audios"></div>
+  <div class="vo-groups">
+    <div class="vo-group">
+      <h3 class="vo-gh"><span data-ar="إعلانات" data-en="Ads">Ads</span><em data-ar="براندات" data-en="Brands">Brands</em><i></i></h3>
+      <div class="vo-vids" id="voAds"></div>
+    </div>
+    <div class="vo-group">
+      <h3 class="vo-gh"><span data-ar="حكايات" data-en="Stories">Stories</span><em data-ar="سرد" data-en="Narration">Narration</em><i></i></h3>
+      <div class="vo-vids" id="voStories"></div>
+    </div>
   </div>
 </section>
 
@@ -546,7 +564,7 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
 </main>
 
 <footer>
-  <span data-ar="© يُمنى أيمن · صانعة محتوى UGC وموديل" data-en="© Yomna Ayman · UGC creator & model">© يُمنى أيمن — صانعة محتوى UGC وموديل</span>
+  <span data-ar="© يُمنى أيمن · صانعة محتوى UGC وموديل" data-en="© Yomna Ayman · UGC creator & model">© يُمنى أيمن، صانعة محتوى UGC وموديل</span>
   <span style="opacity:.7">UGC · MODEL · CONTENT</span>
 </footer>
 
@@ -578,15 +596,15 @@ const WORK=[
 ];
 const AUDIOS=[];
 const VOV=[
- {id:'vo-cartoon',tag:'VOICE-OVER',ar:'فويس أوفر · حكاية',en:'Voice-over · story'},
- {id:'vo-cup',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان مطاعم',en:'Voice-over · restaurant ad'},
- {id:'vo-paper',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان عقارات',en:'Voice-over · real-estate ad'},
- {id:'vo-houses',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان عقارات',en:'Voice-over · real-estate ad'},
- {id:'vo-coffee',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان قهوة',en:'Voice-over · coffee ad'},
- {id:'vo-food',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان مطاعم',en:'Voice-over · restaurant ad'},
- {id:'vo-beans',tag:'VOICE-OVER',ar:'فويس أوفر · حكاية',en:'Voice-over · story'},
- {id:'vo-night',tag:'VOICE-OVER',ar:'فويس أوفر · حكاية',en:'Voice-over · story'},
- {id:'vo-countdown',tag:'VOICE-OVER',ar:'فويس أوفر · حكاية',en:'Voice-over · story'}
+ {id:'vo-cup',g:'ad',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان مطاعم',en:'Voice-over · restaurant ad'},
+ {id:'vo-food',g:'ad',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان مطاعم',en:'Voice-over · restaurant ad'},
+ {id:'vo-houses',g:'ad',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان عقارات',en:'Voice-over · real-estate ad'},
+ {id:'vo-paper',g:'ad',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان عقارات',en:'Voice-over · real-estate ad'},
+ {id:'vo-coffee',g:'ad',tag:'VOICE-OVER',ar:'فويس أوفر · إعلان قهوة',en:'Voice-over · coffee ad'},
+ {id:'vo-cartoon',g:'story',tag:'VOICE-OVER',ar:'فويس أوفر · حكاية',en:'Voice-over · story'},
+ {id:'vo-beans',g:'story',tag:'VOICE-OVER',ar:'فويس أوفر · حكاية',en:'Voice-over · story'},
+ {id:'vo-night',g:'story',tag:'VOICE-OVER',ar:'فويس أوفر · حكاية',en:'Voice-over · story'},
+ {id:'vo-countdown',g:'story',tag:'VOICE-OVER',ar:'فويس أوفر · حكاية',en:'Voice-over · story'}
 ];
 const GAL=['09','16','03','04','05','12','10','11','15'];
 const LINKS=[
@@ -623,11 +641,13 @@ $('#audios').innerHTML=AUDIOS.map((a,i)=>`<div class="audio" data-src="${a.src}"
   <span class="lab" data-ar="عينة صوتية ${i+1}" data-en="Voice sample ${i+1}">Voice sample ${i+1}</span>
   <span class="t">${a.d}</span>
 </div>`).join('');
-$('#voVids').innerHTML=VOV.map(v=>`<article class="card" data-vo="${v.id}" tabindex="0">
+const vCard=v=>`<article class="card" data-vo="${v.id}" tabindex="0">
   <div class="shot"><img loading="lazy" decoding="async" src="assets/vo/${v.id}.jpg" alt="" width="480" height="853">
   <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div></div>
   <div class="meta"><span class="tag">${v.tag}</span><p class="cap" data-ar="${v.ar}" data-en="${v.en}">${v.ar}</p></div>
-</article>`).join('');
+</article>`).join('');;
+$('#voAds').innerHTML=VOV.filter(v=>v.g==='ad').map(vCard).join('');
+$('#voStories').innerHTML=VOV.filter(v=>v.g==='story').map(vCard).join('');
 
 // links
 $('#links').innerHTML=LINKS.map(l=>`<a class="lnk" href="${l.h}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24">${l.ic}</svg></span><span class="tx"><b data-ar="${l.t[0]}" data-en="${l.t[1]}">${l.t[0]}</b><small>${l.s}</small></span></a>`).join('');
@@ -635,7 +655,7 @@ $('#links').innerHTML=LINKS.map(l=>`<a class="lnk" href="${l.h}" target="_blank"
 // language
 function applyLang(l){
   LANG=l;
-  document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.documentElement.lang=l;
   document.querySelectorAll('[data-ar]').forEach(el=>{el.textContent=el.dataset[l]});
   document.querySelectorAll('[data-html-ar]').forEach(el=>{el.innerHTML=el.dataset[l==='ar'?'htmlAr':'htmlEn']});
   const lt=$('#langTxt'); if(lt)lt.textContent=l==='ar'?'EN':'ع';
@@ -716,7 +736,7 @@ document.getElementById('audios').addEventListener('click',e=>{
   voAudio.play().catch(()=>{});box.classList.add('on');curAudio=box;
 });
 voAudio.addEventListener('ended',()=>{document.querySelectorAll('.audio').forEach(a=>a.classList.remove('on'));});
-document.getElementById('voVids').addEventListener('click',e=>{
+document.querySelector('.vo-groups').addEventListener('click',e=>{
   const c=e.target.closest('.card'); if(!c)return;
   const id=c.dataset.vo; const cp=c.querySelector('.cap'); openVideo('vo/'+id, cp?cp.textContent:'Voice-over');
 });

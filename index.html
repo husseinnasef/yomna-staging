@@ -9,7 +9,7 @@
 <meta property="og:image" content="assets/p/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700&family=Almarai:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#17120f; --ink-2:#211a16; --cream:#f3ece2; --cream-2:#e6dccd;
@@ -294,10 +294,11 @@ section+section{padding-top:clamp(32px,4.6vw,60px)}
   display:grid;place-items:center;gap:4px;padding:0;flex:none;backdrop-filter:blur(6px)}
 .burger i{display:block;width:17px;height:1.6px;background:#fff;border-radius:2px}
 .op-stage{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;min-height:0;overflow:hidden}
-.op-bigname{position:absolute;inset-inline:0;top:2%;margin:0;text-align:center;font-family:var(--f-d);font-weight:700;
-  font-size:clamp(4.2rem,23vw,11rem);line-height:.86;letter-spacing:-.01em;z-index:1;
-  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
-.op-bigname span{display:block}
+.op-bigname{position:absolute;inset-inline:0;top:7%;margin:0;text-align:center;white-space:nowrap;
+  font-family:"Almarai",var(--f-ar);font-weight:800;letter-spacing:0;
+  font-size:clamp(2.1rem,12.4vw,4rem);line-height:1;z-index:1;
+  color:transparent;-webkit-text-stroke:1.6px rgba(255,255,255,.62)}
+.op-bigname span+span::before{content:" "}
 .op-cut{position:relative;z-index:2;height:100%;max-height:min(43vh,44svh);width:auto;object-fit:contain;object-position:bottom;
   filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}
 .op-foot{position:relative;z-index:3;padding:0 clamp(18px,5vw,40px) clamp(14px,4vw,26px);
@@ -315,7 +316,9 @@ section+section{padding-top:clamp(32px,4.6vw,60px)}
 @media(min-width:900px){
   .opening{min-height:94vh}
   .op-stage{justify-content:flex-end;padding-inline-end:6vw}
-  .op-bigname{text-align:start;inset-inline-start:5vw;top:6%;font-size:clamp(6rem,13vw,12rem)}
+  .op-bigname{white-space:normal;text-align:start;inset-inline-start:5vw;top:4%;font-size:clamp(4.6rem,9.5vw,9rem);line-height:.92}
+  .op-bigname span{display:block}
+  .op-bigname span+span::before{content:none}
   .op-cut{max-height:60vh}
   .op-foot{max-width:var(--maxw);margin:0 auto;width:100%}
 }

@@ -7,7 +7,7 @@
 <meta name="description" content="يُمنى أيمن — تعليق صوتي وفويس أوفر: إعلانات، سرد درامي، موشن جرافيك، محتوى تعليمي وتوعوي.">
 <meta property="og:title" content="يُمنى أيمن — فويس أوفر">
 <meta property="og:description" content="صوت واضح، مؤثر، ومناسب لكل أنواع المحتوى.">
-<meta property="og:image" content="cover (4).jpg">
+<meta property="og:image" content="cover.jpg">
 <meta property="og:type" content="profile">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -274,7 +274,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:26px
       </div>
       <div class="hero-visual">
         <div class="ring"></div><div class="ring"></div>
-        <img src="cover (4).jpg" alt="يُمنى أيمن — فويس أوفر" width="960" height="640">
+        <img src="cover.jpg" alt="يُمنى أيمن — فويس أوفر" width="960" height="640">
         <span class="hero-tag" data-ar>صوت واضح · إلقاء معبّر · تسليم سريع</span>
         <span class="hero-tag" data-en hidden>Clear tone · Expressive delivery · Fast turnaround</span>
       </div>
@@ -410,22 +410,21 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:26px
   <div class="modal-inner">
     <div class="player-wrap">
       <img id="modalPoster" alt="">
-      <audio id="player" controls preload="none"></audio>
+      <video id="player" controls playsinline preload="none"></video>
     </div>
     <div class="modal-bar">
       <h4 id="modalTitle"></h4>
       <button class="close" id="closeModal" aria-label="close">✕</button>
     </div>
     <div class="fb-row">
-      <small><span data-ar>مقتطف صوتي من العمل — الفيديو كامل على الصفحة.</span><span data-en hidden>Audio excerpt — the full video is on the page.</span></small>
-      <a class="pill" id="fbLink" target="_blank" rel="noopener"><span data-ar>الفيديو كامل</span><span data-en hidden>Full video</span></a>
+      <small><span data-ar>مقتطف من العمل — دوس تشغيل.</span><span data-en hidden>A sample from the work — press play.</span></small>
+      <a class="pill" id="fbLink" target="_blank" rel="noopener"><span data-ar>الأصل على فيسبوك</span><span data-en hidden>Original on Facebook</span></a>
     </div>
   </div>
 </div>
 
 <script>
-const IMG={'1172228378385603':'1172228378385603 (3).jpg','1269802133654497':'1269802133654497 (3).jpg','1812127296081948':'1812127296081948 (4).jpg','2000182517491358':'2000182517491358 (4).jpg','3141943102682402':'3141943102682402 (4).jpg','803240238084180':'803240238084180 (3).jpg','822187229119996':'822187229119996 (3).jpg','870119192181924':'870119192181924 (3).jpg','890173633408266':'890173633408266 (3).jpg','914586320892642':'914586320892642 (4).jpg'};
-const imgOf=id=>IMG[id]||(id+'.jpg');
+const imgOf=id=>id+'.jpg';
 const WORKS = [
   {id:'2000182517491358', ar:'مجموعة أعمال', en:'Portfolio reel', cat:'ads', dur:38,
    ar2:'مقاطع من إعلانات وحلّات ومشاريع عقارية وسرد تمثيلي.', en2:'Clips from ads, desserts, real-estate projects and acted narration.'},
@@ -488,17 +487,6 @@ document.querySelectorAll('.chip').forEach(chip=>{
 const modal=document.getElementById('modal'), player=document.getElementById('player'), title=document.getElementById('modalTitle');
 const REELS = ['2000182517491358','1812127296081948','914586320892642','3141943102682402','870119192181924','1172228378385603','890173633408266'];
 function fbUrl(id){ return 'https://www.facebook.com/' + (REELS.indexOf(id)>=0 ? 'reel/'+id+'/' : 'videos/'+id); }
-let audioLoading=false;
-function loadAudio(cb){
-  if(window.AUDIO){ cb(); return; }
-  if(audioLoading) return;
-  audioLoading=true;
-  const s=document.createElement('script');
-  s.src='audio.js';
-  s.onload=()=>{ audioLoading=false; cb(); };
-  s.onerror=()=>{ audioLoading=false; };
-  document.head.appendChild(s);
-}
 function openVideo(id){
   const w = WORKS.find(x=>x.id===id);
   const poster=document.getElementById('modalPoster');
@@ -507,11 +495,9 @@ function openVideo(id){
   document.getElementById('fbLink').href = fbUrl(id);
   modal.classList.add('open');
   document.body.style.overflow='hidden';
-  player.removeAttribute('src'); player.load();
-  loadAudio(()=>{
-    player.src = (window.AUDIO && window.AUDIO[id]) || '';
-    player.play().catch(()=>{});
-  });
+  player.poster = imgOf(id);
+  player.src = id+'.mp4';
+  player.play().catch(()=>{});
 }
 function closeVideo(){
   modal.classList.remove('open');

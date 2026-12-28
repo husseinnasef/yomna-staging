@@ -277,6 +277,10 @@ footer{border-top:1px solid var(--card-line);padding:30px clamp(18px,5vw,40px);d
 .vo-vids .card .shot{aspect-ratio:16/9}
 .vo-vids .card .cap{font-size:.78rem}
 
+/* tighter seams: no dead band between sections */
+section+section{padding-top:clamp(32px,4.6vw,60px)}
+#voiceover{padding-top:clamp(26px,3.6vw,46px)}
+.audios:empty{display:none}
 /* softer section seams */
 section{position:relative}
 section+section::before{content:"";position:absolute;inset-inline:clamp(18px,5vw,40px);top:0;height:1px;background:var(--line);opacity:.6}
@@ -403,7 +407,7 @@ section+section::before{content:"";position:absolute;inset-inline:clamp(18px,5vw
 <section id="voiceover">
   <div class="shead">
     <h2 data-ar="فويس أوفر" data-en="Voice-over">Voice-over</h2>
-    <p data-ar="صوتها في شغل حقيقي: إعلانات، حكي، وموشن جرافيك." data-en="Her voice on real work: ads, storytelling and motion graphics.">Voice-over</p>
+    <p data-ar="من صفحة الفويس أوفر بتاعتها: إعلان موشن جرافيك، إعلان عقاري، وإعلان قهوة." data-en="From her voice-over page: an animated explainer, a property ad and a coffee ad.">Voice-over</p>
     <span class="rule"></span>
   </div>
   <div class="vo-grid">
@@ -469,11 +473,7 @@ const WORK=[
  {id:'DgxWxH2IG69',cat:'life',tag:'LIFESTYLE',ar:'إنت أفضل صديق لنفسك 🤍',en:'You’re your own best friend 🤍'},
  {id:'DfX2drYohPo',cat:'life',tag:'LIFESTYLE',ar:'تستاهل عمري كله 🩷',en:'You deserve my whole life 🩷'}
 ];
-const AUDIOS=[
- {src:'assets/vo/sample-1.m4a',d:'0:30'},
- {src:'assets/vo/sample-2.m4a',d:'0:26'},
- {src:'assets/vo/sample-3.m4a',d:'0:21'}
-];
+const AUDIOS=[];
 const VOV=[
  {id:'vo-cartoon',tag:'VOICE-OVER',ar:'ريل فويس أوفر',en:'Voice-over reel'},
  {id:'vo-paper',tag:'VOICE-OVER',ar:'ريل فويس أوفر',en:'Voice-over reel'},

@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--card-line);padding:30px clamp(18px,5vw,40px);d
     </div>
   </div>
   <figure class="hero-img rv">
-    <img src="assets/p/hero.jpg" alt="Yomna Ayman" width="900" height="1200">
+    <img src="assets/p/09.jpg" alt="Yomna Ayman" width="900" height="1200">
     <figcaption class="badge" data-ar="ستوديو في البيت" data-en="Home studio">ستوديو في البيت</figcaption>
     <svg class="rot" viewBox="0 0 120 120" aria-hidden="true">
       <defs><path id="c" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
@@ -291,7 +291,7 @@ footer{border-top:1px solid var(--card-line);padding:30px clamp(18px,5vw,40px);d
   <div class="shead"><h2 data-ar="عني" data-en="About">عني</h2><span class="rule"></span></div>
   <div class="about">
     <div class="pic rv">
-      <img src="assets/p/13.jpg" alt="Yomna Ayman" width="1080" height="1080">
+      <img src="assets/p/08.jpg" alt="Yomna Ayman" width="1080" height="1080">
       <span class="tag">UGC · MODEL</span>
     </div>
     <div class="rv">
@@ -465,8 +465,8 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 // header + glow
-const top=$('.top');
-addEventListener('scroll',()=>top.classList.toggle('solid',scrollY>20),{passive:true});
+const hdr=document.querySelector('.top');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>20),{passive:true});
 const glow=$('#glow');
 addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
 applyTheme('dark');

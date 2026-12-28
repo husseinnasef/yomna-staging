@@ -324,23 +324,25 @@ html[data-theme="light"] .i-sun{display:none}
 /* opening: the photograph owns the viewport, the name sits inside it, she is cut on top */
 .opening{position:relative;max-width:none;margin:0;padding:0;height:100svh;min-height:540px;
   overflow:hidden;background:#0d0908;isolation:isolate}
-.op-stage{position:absolute;inset:0;overflow:hidden}
+.op-stage{position:absolute;inset:0;overflow:hidden;--fw:100vw}
 .op-frame{position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:max(100%,calc(100svh * 0.8));aspect-ratio:760/950;z-index:1}
+  width:var(--fw);aspect-ratio:760/950;z-index:1}
 .op-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   filter:brightness(.74) saturate(.96) contrast(1.03)}
-.op-name{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fbf4ea;
-  font-family:var(--f-d);line-height:.88;letter-spacing:-.02em;
+.op-name{position:absolute;z-index:2;pointer-events:none;color:#fbf4ea;
+  left:5%;top:clamp(84px,12.5svh,150px);display:flex;flex-direction:column;align-items:flex-start;
+  font-family:var(--f-d);line-height:.92;letter-spacing:-.02em;
   text-shadow:0 2px 30px rgba(0,0,0,.55)}
-.op-name span{position:absolute;white-space:nowrap;display:block}
-.op-name span:first-child{top:6.5%;inset-inline-start:5.2%;font-size:clamp(2.6rem,13.6vw,7rem)}
-.op-name span:last-child{top:20.5%;inset-inline-start:6.6%;font-size:clamp(1.15rem,5.4vw,2.6rem);
-  letter-spacing:.02em;opacity:.92}
+.op-name span{display:block;white-space:nowrap}
+.op-name span:first-child{font-size:clamp(2.6rem,13.2vw,7rem)}
+.op-name span:last-child{margin-top:.04em;margin-left:.12em;
+  font-size:clamp(1.15rem,5.2vw,2.6rem);letter-spacing:.02em;opacity:.94}
 html[lang="ar"] .op-name{line-height:1;letter-spacing:0}
 html[lang="ar"] .op-name span:first-child{font-size:clamp(2.3rem,12vw,6.2rem)}
 html[lang="ar"] .op-name span:last-child{font-size:clamp(1.05rem,5vw,2.3rem);letter-spacing:0}
-.op-cut{position:absolute;left:7.105%;top:2.526%;width:76.05%;height:97.474%;max-height:none;z-index:3;
-  object-fit:contain;object-position:bottom}
+.op-cut{position:absolute;z-index:3;max-height:none;object-fit:contain;object-position:bottom;
+  left:calc(50% - var(--fw) / 2 + var(--fw) * 0.07105);top:calc(var(--fw) * 0.031575);
+  width:calc(var(--fw) * 0.7605);height:calc(var(--fw) * 1.218425)}
 .op-scrim{position:absolute;inset:0;z-index:4;pointer-events:none;
   background:linear-gradient(to bottom,rgba(8,6,5,.66) 0%,rgba(8,6,5,.18) 16%,rgba(8,6,5,0) 30%),
              linear-gradient(to top,rgba(8,6,5,.97) 0%,rgba(8,6,5,.9) 18%,rgba(8,6,5,.55) 36%,rgba(8,6,5,.12) 56%,rgba(8,6,5,0) 72%)}
@@ -371,8 +373,9 @@ html[data-theme="light"] body.at-top .top .ntool{color:#fbf4ea;border-color:rgba
   .op-lede{font-size:clamp(.95rem,1.2vw,1.1rem);max-width:44ch;margin-bottom:22px}
   .op-actions{margin-bottom:18px}
   .op-social a{width:42px;height:42px}
-  .op-name span:first-child{font-size:clamp(4rem,7.6vw,8rem);top:7%}
-  .op-name span:last-child{font-size:clamp(1.6rem,2.6vw,3rem);top:23%}
+  .op-name{top:clamp(120px,17svh,190px);left:4%}
+  .op-name span:first-child{font-size:clamp(4rem,7.6vw,8rem)}
+  .op-name span:last-child{font-size:clamp(1.6rem,2.6vw,3rem)}
   html[lang="ar"] .op-name span:first-child{font-size:clamp(3.4rem,6.4vw,6.6rem)}
   html[lang="ar"] .op-name span:last-child{font-size:clamp(1.5rem,2.4vw,2.7rem)}
 }
@@ -452,9 +455,9 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
   <div class="op-stage">
     <div class="op-frame">
       <img class="op-photo" src="assets/p/09.jpg" alt="" aria-hidden="true" width="760" height="950" fetchpriority="high">
-      <div class="op-name" aria-hidden="true"><span data-ar="يُمنى" data-en="Yomna">Yomna</span><span data-ar="أيمن" data-en="Ayman">Ayman</span></div>
-      <img class="op-cut" src="assets/p/cutout.webp" alt="Yomna Ayman" width="578" height="926" fetchpriority="high">
     </div>
+    <div class="op-name" aria-hidden="true"><span data-ar="يُمنى" data-en="Yomna">Yomna</span><span data-ar="أيمن" data-en="Ayman">Ayman</span></div>
+    <img class="op-cut" src="assets/p/cutout.webp" alt="Yomna Ayman" width="578" height="926" fetchpriority="high">
   </div>
   <div class="op-scrim" aria-hidden="true"></div>
   <div class="op-foot">
@@ -645,7 +648,7 @@ const vCard=v=>`<article class="card" data-vo="${v.id}" tabindex="0">
   <div class="shot"><img loading="lazy" decoding="async" src="assets/vo/${v.id}.jpg" alt="" width="480" height="853">
   <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div></div>
   <div class="meta"><span class="tag">${v.tag}</span><p class="cap" data-ar="${v.ar}" data-en="${v.en}">${v.ar}</p></div>
-</article>`).join('');;
+</article>`;
 $('#voAds').innerHTML=VOV.filter(v=>v.g==='ad').map(vCard).join('');
 $('#voStories').innerHTML=VOV.filter(v=>v.g==='story').map(vCard).join('');
 
@@ -697,6 +700,11 @@ const pio=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle
 document.querySelectorAll('.marq,.rot,.hero-img,.audio').forEach(el=>pio.observe(el));
 
 // menu
+
+// hero fit: the photo frame covers the viewport, everything else is pinned to it
+function heroFit(){const st=document.querySelector('.op-stage');if(!st)return;
+  const w=st.clientWidth,h=st.clientHeight;st.style.setProperty('--fw',Math.max(w,h*0.8).toFixed(1)+'px');}
+heroFit();addEventListener('resize',heroFit,{passive:true});addEventListener('orientationchange',heroFit);
 
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});

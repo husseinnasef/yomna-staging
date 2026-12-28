@@ -49,6 +49,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:radial-gradient(circle,rgba(196,161,142,.20),rgba(196,161,142,0) 66%);
   transform:translate(-50%,-50%);left:50%;top:35%;transition:opacity .6s;filter:blur(6px)}
 html[data-theme="light"] .glow{background:radial-gradient(circle,rgba(185,140,140,.28),rgba(185,140,140,0) 66%)}
+/* mobile: full-screen blend layer + blur filters are too heavy for phone GPUs */
+@media (hover:none),(max-width:900px){
+  .grain,.glow{display:none!important}
+  .top,.badge,.mbar,.modal,.card .play span{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .top{background:var(--bg)}
+  .modal{background:rgba(8,6,5,.96)}
+  html[data-theme="light"] .modal{background:rgba(248,244,240,.97)}
+}
+/* pause everything that animates when off-screen or tab hidden */
+html.pause *, .pause, .pause *{animation-play-state:paused!important}
 
 /* header */
 .top{position:fixed;inset-inline:0;top:0;z-index:40;display:flex;align-items:center;gap:14px;
@@ -489,14 +499,14 @@ $('#svcGrid').innerHTML=SVC.map(s=>`<article class="svc rv"><i><svg viewBox="0 0
 
 // work
 $('#workGrid').innerHTML=WORK.map(w=>`<article class="card rv" data-cat="${w.cat}" data-id="${w.id}" tabindex="0">
-  <div class="shot"><img loading="lazy" src="assets/poster/${w.id}.jpg" alt="" width="720" height="1280">
+  <div class="shot"><img loading="lazy" decoding="async" src="assets/poster/${w.id}.jpg" alt="" width="720" height="1280">
   <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div></div>
   <div class="meta"><span class="tag">${w.tag}</span><p class="cap" data-ar="${w.ar}" data-en="${w.en}">${w.ar}</p></div>
 </article>`).join('');
 
 // gallery
 const shapes=['tall','','','wide','','tall','','','','','',''];
-$('#gal').innerHTML=GAL.map((n,i)=>`<figure class="rv ${shapes[i]||''}"><img loading="lazy" src="assets/p/${n}.jpg" alt="Yomna Ayman" data-full="assets/p/${n}.jpg"></figure>`).join('');
+$('#gal').innerHTML=GAL.map((n,i)=>`<figure class="rv ${shapes[i]||''}"><img loading="lazy" decoding="async" src="assets/p/${n}.jpg" alt="Yomna Ayman" data-full="assets/p/${n}.jpg"></figure>`).join('');
 
 // voice-over
 $('#audios').innerHTML=AUDIOS.map((a,i)=>`<div class="audio" data-src="${a.src}">
@@ -506,7 +516,7 @@ $('#audios').innerHTML=AUDIOS.map((a,i)=>`<div class="audio" data-src="${a.src}"
   <span class="t">${a.d}</span>
 </div>`).join('');
 $('#voVids').innerHTML=VOV.map(v=>`<article class="card" data-vo="${v.id}" tabindex="0">
-  <div class="shot"><img loading="lazy" src="assets/vo/${v.id}.jpg" alt="">
+  <div class="shot"><img loading="lazy" decoding="async" src="assets/vo/${v.id}.jpg" alt="" width="480" height="853">
   <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div></div>
   <div class="meta"><span class="tag">${v.tag}</span><p class="cap" data-ar="${v.ar}" data-en="${v.en}">${v.ar}</p></div>
 </article>`).join('');
@@ -540,7 +550,7 @@ $('#filters').addEventListener('click',e=>{
 const modal=$('#modal'), mv=$('#mVideo'), mi=$('#mImg'), mc=$('#mCap');
 function openVideo(id,cap){mi.style.display='none';mv.style.display='block';const p=id.indexOf('/')>0?id:'assets/v/clip-'+id+'.mp4';mv.src=p.indexOf('assets/')===0?p:('assets/v/clip-'+id+'.mp4');if(id.indexOf('vo/')===0)mv.src='assets/'+id+'.mp4';mc.textContent=cap;modal.classList.add('on');mv.play().catch(()=>{});}
 function openImg(src){mv.pause();mv.removeAttribute('src');mv.style.display='none';mi.style.display='block';mi.src=src;mc.textContent='';modal.classList.add('on');}
-function closeModal(){modal.classList.remove('on');mv.pause();mv.removeAttribute('src');mv.style.display='block';mi.style.display='none';}
+function closeModal(){modal.classList.remove('on');mv.pause();mv.removeAttribute('src');try{mv.load()}catch(e){}mi.removeAttribute('src');mv.style.display='block';mi.style.display='none';}
 $('#mClose').onclick=closeModal;
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
@@ -550,19 +560,40 @@ $('#workGrid').addEventListener('click',e=>{
 });
 $('#gal').addEventListener('click',e=>{const f=e.target.closest('figure'); if(f)openImg(f.querySelector('img').dataset.full)});
 
+// pause animated layers when off-screen or when the tab is hidden
+document.addEventListener('visibilitychange',()=>{
+  document.documentElement.classList.toggle('pause',document.hidden);
+  if(document.hidden){try{voAudio.pause()}catch(e){} const v=$('#mVideo'); if(v&&!v.paused)v.pause();}
+});
+const pio=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('pause',!en.isIntersecting)),{threshold:0});
+document.querySelectorAll('.marq,.rot,.hero-img,.audio').forEach(el=>pio.observe(el));
+
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 // header + glow
-const hdr=document.querySelector('.top');
-addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>20),{passive:true});
+const hdr=document.querySelector('.top'), bar=document.getElementById('bar');
+let ticking=false;
+addEventListener('scroll',()=>{
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{ticking=false;
+    hdr.classList.toggle('solid',scrollY>20);
+    const h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?(scrollY/h)*100:0)+'%';
+  });
+},{passive:true});
+// pointer glow only on real pointers with a mouse
 const glow=$('#glow');
-addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  let gq=false;
+  addEventListener('pointermove',e=>{
+    if(gq)return; gq=true;
+    requestAnimationFrame(()=>{gq=false;glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+  },{passive:true});
+}
 applyTheme('dark');
 applyLang('en');
-const bar=document.getElementById('bar');
-addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?(scrollY/h)*100:0)+'%'},{passive:true});
 const voAudio=new Audio();voAudio.preload='none';let curAudio=null;
 document.getElementById('audios').addEventListener('click',e=>{
   const box=e.target.closest('.audio'); if(!box)return;

@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--card-line);padding:30px clamp(18px,5vw,40px);d
     </div>
   </div>
   <figure class="hero-img rv">
-    <img src="assets/p/hero.jpg" alt="Yomna Ayman" width="900" height="1200">
+    <img src="assets/p/09.jpg" alt="Yomna Ayman" width="900" height="1200">
     <figcaption class="badge" data-ar="ستوديو في البيت" data-en="Home studio">ستوديو في البيت</figcaption>
     <svg class="rot" viewBox="0 0 120 120" aria-hidden="true">
       <defs><path id="c" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
@@ -291,7 +291,7 @@ footer{border-top:1px solid var(--card-line);padding:30px clamp(18px,5vw,40px);d
   <div class="shead"><h2 data-ar="عني" data-en="About">عني</h2><span class="rule"></span></div>
   <div class="about">
     <div class="pic rv">
-      <img src="assets/p/13.jpg" alt="Yomna Ayman" width="1080" height="1080">
+      <img src="assets/p/08.jpg" alt="Yomna Ayman" width="1080" height="1080">
       <span class="tag">UGC · MODEL</span>
     </div>
     <div class="rv">
@@ -448,7 +448,7 @@ $('#filters').addEventListener('click',e=>{
 
 // modal
 const modal=$('#modal'), mv=$('#mVideo'), mi=$('#mImg'), mc=$('#mCap');
-function openVideo(id,cap){mi.style.display='none';mv.style.display='block';mv.src='assets/v/'+id+'.mp4';mc.textContent=cap;modal.classList.add('on');mv.play().catch(()=>{});}
+function openVideo(id,cap){mi.style.display='none';mv.style.display='block';mv.src='assets/v/clip-'+id+'.mp4';mc.textContent=cap;modal.classList.add('on');mv.play().catch(()=>{});}
 function openImg(src){mv.pause();mv.removeAttribute('src');mv.style.display='none';mi.style.display='block';mi.src=src;mc.textContent='';modal.classList.add('on');}
 function closeModal(){modal.classList.remove('on');mv.pause();mv.removeAttribute('src');mv.style.display='block';mi.style.display='none';}
 $('#mClose').onclick=closeModal;

@@ -300,10 +300,10 @@ html[data-theme="dark"] .i-moon{display:none}
 html[data-theme="light"] .i-sun{display:none}
 @media(max-width:859px){
   .top{padding-block:9px}
-  .top nav{display:flex;flex-wrap:wrap;order:3;flex-basis:100%;gap:4px 15px;margin-inline-start:0;overflow:visible;
+  .top nav{display:flex;flex-wrap:nowrap;order:3;flex-basis:100%;gap:0 11px;margin-inline-start:0;overflow-x:auto;
     padding-bottom:3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .top nav::-webkit-scrollbar{display:none}
-  .top nav a{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;padding:2px 0}
+  .top nav a{font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:2px 0}
   .top .tools{margin-inline-start:auto}
 }
 
@@ -311,7 +311,7 @@ html[data-theme="light"] .i-sun{display:none}
 .opening{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
   padding-top:clamp(84px,11vh,104px);
   background:radial-gradient(132% 80% at 50% 4%,#33261f 0%,#1e1613 38%,#0e0b0a 100%)}
-.op-kicker{margin:0;padding:0 clamp(18px,5vw,40px);text-align:center;font-size:clamp(.58rem,2vw,.68rem);
+.op-kicker{margin:6px 0 0;padding:0 clamp(18px,5vw,40px);text-align:center;font-size:clamp(.58rem,2vw,.68rem);
   letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.64);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .op-stage{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;min-height:0;
   margin-top:4px;padding-top:clamp(38px,7vw,54px);overflow:hidden}
@@ -373,7 +373,7 @@ section+section::before{content:"";position:absolute;inset-inline:clamp(18px,5vw
   <a class="brand" href="#home"><span data-ar="يُمنى أيمن" data-en="Yomna Ayman">Yomna Ayman</span></a>
   <nav aria-label="Sections">
     <a href="#work" data-ar="شغلي" data-en="Work">Work</a>
-    <a href="#voiceover" data-ar="فويس أوفر" data-en="Voice-over">Voice-over</a>
+    <a href="#voiceover" data-ar="فويس" data-en="Voice">Voice</a>
     <a href="#about" data-ar="عني" data-en="About">About</a>
     <a href="#services" data-ar="الخدمات" data-en="Services">Services</a>
     <a href="#gallery" data-ar="صور" data-en="Photos">Photos</a>

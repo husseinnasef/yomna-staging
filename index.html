@@ -312,8 +312,6 @@ html[data-theme="light"] .i-sun{display:none}
   letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.64);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .op-stage{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;min-height:0;
   margin-top:4px;padding-top:clamp(38px,7vw,54px);overflow:hidden}
-.op-stage::after{content:"";position:absolute;inset-inline:0;bottom:0;height:22%;z-index:3;pointer-events:none;
-  background:linear-gradient(to top,#100c0a 0%,rgba(16,12,10,.86) 26%,rgba(16,12,10,0) 100%)}
 .op-stage::before{content:"";position:absolute;left:50%;top:0;width:94%;aspect-ratio:.76;transform:translateX(-50%);
   background:radial-gradient(closest-side,rgba(232,186,158,.30),rgba(232,186,158,.09) 56%,transparent 74%);
   filter:blur(20px);z-index:0}
@@ -321,10 +319,10 @@ html[data-theme="light"] .i-sun{display:none}
   font-family:var(--f-d);font-weight:800;letter-spacing:-.02em;line-height:1;
   font-size:clamp(1.85rem,10.3vw,3.5rem);
   color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
-.op-bigname span+span::before{content:" "}
-.op-cut{position:relative;z-index:2;height:100%;max-height:min(36vh,38svh);width:auto;object-fit:contain;object-position:bottom;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0 50%,rgba(0,0,0,.88) 66%,rgba(0,0,0,.38) 84%,transparent 99%);
-  mask-image:linear-gradient(to bottom,#000 0 50%,rgba(0,0,0,.88) 66%,rgba(0,0,0,.38) 84%,transparent 99%);
+.op-bigname span+span{margin-inline-start:.3em}
+.op-cut{position:relative;z-index:2;height:100%;max-height:min(38vh,40svh);width:auto;object-fit:contain;object-position:bottom;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0 46%,rgba(0,0,0,.86) 62%,rgba(0,0,0,.34) 80%,transparent 92%);
+  mask-image:linear-gradient(to bottom,#000 0 46%,rgba(0,0,0,.86) 62%,rgba(0,0,0,.34) 80%,transparent 92%);
   filter:saturate(.97) contrast(.99)}
 .op-foot{position:relative;z-index:3;padding:0 clamp(18px,5vw,40px) clamp(16px,4vw,28px);text-align:center}
 .op-name2{margin:0 0 8px;font-family:var(--f-en-alt);font-weight:600;letter-spacing:.01em;
@@ -344,7 +342,6 @@ html[lang="ar"] .op-name2{font-family:var(--f-ar);font-weight:700;letter-spacing
   .op-bigname{white-space:normal;text-align:start;inset-inline-start:5vw;top:2%;
     font-size:clamp(3.8rem,8.4vw,7.6rem);line-height:.94}
   .op-bigname span{display:block}
-  .op-bigname span+span::before{content:none}
   .op-stage{padding-top:0}
   .op-cut{max-height:min(64vh,68svh)}
   .op-foot{max-width:var(--maxw);margin:0 auto;width:100%;text-align:start}

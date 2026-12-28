@@ -284,15 +284,15 @@ section+section{padding-top:clamp(32px,4.6vw,60px)}
 
 /* opening: full-bleed photo, no bar */
 .opening{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#0c0908}
-.op-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
-.op-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(9,7,6,.94) 0%,rgba(9,7,6,.80) 26%,rgba(9,7,6,.34) 58%,rgba(9,7,6,.30) 82%,rgba(9,7,6,.55) 100%)}
+.op-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;z-index:0}
+.op-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,6,5,.97) 0%,rgba(8,6,5,.93) 30%,rgba(8,6,5,.78) 48%,rgba(8,6,5,.42) 66%,rgba(8,6,5,.26) 82%,rgba(8,6,5,.44) 100%)}
 .op-controls{position:absolute;top:14px;inset-inline-end:14px;z-index:3;display:flex;gap:8px}
 .op-controls .pill{background:rgba(18,13,11,.46);border-color:rgba(255,255,255,.34);color:#fff;backdrop-filter:blur(8px)}
 .op-body{position:relative;z-index:2;color:#fff;width:100%;max-width:var(--maxw);margin:0 auto;
   padding:0 clamp(20px,5vw,40px) clamp(74px,10vw,72px)}
-.op-kicker{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:0 0 10px}
+.op-kicker{display:inline-flex;align-items:center;gap:8px;font-size:clamp(.6rem,2.1vw,.7rem);letter-spacing:.15em;white-space:nowrap;text-transform:uppercase;color:rgba(255,255,255,.82);margin:0 0 10px}
 .op-kicker::before{content:"";width:30px;height:1px;background:currentColor;opacity:.75}
-.op-name{font-family:var(--f-d);font-weight:700;font-size:clamp(2.9rem,12.5vw,6.6rem);line-height:.94;margin:0 0 18px;padding-block:.06em;text-shadow:0 2px 34px rgba(0,0,0,.5)}
+.op-name{font-family:var(--f-d);font-weight:700;font-size:clamp(2.9rem,12.5vw,6.6rem);line-height:.94;margin:0 0 16px;padding-block:.06em;text-shadow:0 2px 34px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.35)}
 .op-name span{display:block}
 .op-lede{margin:0 0 22px;max-width:32ch;font-size:clamp(.94rem,2.7vw,1.04rem);line-height:1.65;color:rgba(255,255,255,.88);text-shadow:0 1px 12px rgba(0,0,0,.4)}
 .op-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}

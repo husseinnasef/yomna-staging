@@ -551,6 +551,12 @@ html[dir="rtl"] .shead .rule{transform-origin:right center}
   .shead .rule{transform:none!important}
 }
 
+
+/* theme reveal: a circle spreading from the toggle (spec 30) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+@media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none!important}}
 </style>
 </head>
 <body>
@@ -797,8 +803,22 @@ function applyLang(l){
 const lb=$('#langBtn'); if(lb)lb.onclick=()=>applyLang(LANG==='ar'?'en':'ar');
 
 // theme
-function applyTheme(t){THEME=t;document.documentElement.dataset.theme=t;const ti=$('#themeIco');if(ti)ti.textContent=t==='dark'?'☀':'☾';}
-const tb=$('#themeBtn'); if(tb)tb.onclick=()=>applyTheme(THEME==='dark'?'light':'dark');
+function applyTheme(t){THEME=t;document.documentElement.dataset.theme=t;const ti=$('#themeIco');if(ti)ti.textContent=t==='dark'?'☀':'☾';const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',t==='dark'?'#17120f':'#f7f1e8');}
+const tb=$('#themeBtn');
+function flipTheme(x,y){
+  const next=THEME==='dark'?'light':'dark';
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!document.startViewTransition||calm){applyTheme(next);return;}
+  const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+8;
+  const vt=document.startViewTransition(()=>applyTheme(next));
+  vt.ready.then(()=>{
+    document.documentElement.animate(
+      {clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},
+      {duration:640,easing:'cubic-bezier(.66,0,.34,1)',pseudoElement:'::view-transition-new(root)'}
+    );
+  }).catch(()=>{});
+}
+if(tb)tb.onclick=()=>{const b=tb.getBoundingClientRect();flipTheme(b.left+b.width/2,b.top+b.height/2);};
 
 // filters
 $('#filters').addEventListener('click',e=>{

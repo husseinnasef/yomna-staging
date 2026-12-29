@@ -1060,6 +1060,18 @@ html[lang="ar"] body .op-type .t-third,html[lang="ar"] body .op-type .t-third>i{
 /* the Arabic second line drops to the English baseline, so UGC sits the same distance below it */
 html[lang="ar"] body .op-type .t-ayman{top:calc(16% + 2.1vw)!important}
 @media(min-width:900px){html[lang="ar"] body .op-type .t-ayman{top:calc(28.5% + 1px)!important}}
+/* ===== Arabic clearance above UGC =====
+   Anton has no descender under "Ayman", so UGC can sit close to it. Alexandria's final
+   ن in أيمن drops well below the baseline, so in Arabic UGC moves down just enough to
+   clear that tail: 1.16em below the أيمن box top covers the ink, +12px of air. */
+@media(max-width:899px){
+  html[lang="ar"] body .op-type .t-third{
+    top:max(26%, calc(16% + 2.1vw + 1.16 * clamp(1.89rem, 14.04vw, 3.6rem) + 12px))!important}
+}
+@media(min-width:900px){
+  html[lang="ar"] body .op-type .t-third{
+    top:max(41.5%, calc(28.5% + 1px + 1.16 * clamp(3.24rem, 9.45vw, 9rem) + 12px))!important}
+}
 
 </style>
 </head>
@@ -1673,6 +1685,132 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
 
 </script>
 
-<!-- build: hero restored, arabic Alexandria 900 + UGC locked -->
+<!-- build: hero restored, arabic Alexandria 900 + UGC locked + kashida + fade-up -->
+<script>
+/* ===== kashida: the Arabic name is stretched with tatweel to the width of the English name =====
+   يُمنى → the width of Yomna, أيمن → the width of Ayman, at every viewport width. The tatweel
+   count is solved at runtime from the measured English width, so it holds at 360, 390, 768,
+   1024 and 1440 without a hardcoded number. Tatweel only goes where the letters really join:
+   أ never joins forward, so no tatweel after it. */
+(function(){
+  var KASHD='\u0640';
+  var LINES=[
+    {sel:'.op-type .t-yomna i', segs:['\u064A\u064F','\u0645','\u0646','\u0649'], skip:[]},
+    {sel:'.op-type .t-ayman i', segs:['\u0623','\u064A','\u0645','\u0646'], skip:[0]}
+  ];
+  var FITTING=false;
+  function build(segs,counts){
+    var s=segs[0];
+    for(var i=1;i<segs.length;i++){ s+=KASHD.repeat(counts[i-1]||0)+segs[i]; }
+    return s;
+  }
+  function fitOne(el,line,target){
+    var gaps=line.segs.length-1, allowed=[], i;
+    for(i=0;i<gaps;i++){ if(line.skip.indexOf(i)<0) allowed.push(i); }
+    var counts=new Array(gaps).fill(0);
+    function measure(){ el.textContent=build(line.segs,counts); return el.getBoundingClientRect().width; }
+    el.dataset.fitw=String(Math.round(target*100)/100);
+    var cur=measure();
+    if(cur>=target-0.5){ el.textContent=build(line.segs,counts); return {n:0,w:cur}; }
+    var t=0, last=-1, guard=0;
+    while(cur<target-0.5 && guard++<80){
+      last=allowed[t%allowed.length]; t++;
+      counts[last]++; cur=measure();
+    }
+    if(last>=0 && cur>target+1){
+      counts[last]--; var back=measure();
+      if(Math.abs(back-target)<=Math.abs(cur-target)) cur=back; else { counts[last]++; cur=measure(); }
+    }
+    el.textContent=build(line.segs,counts);
+    return {n:counts.reduce(function(a,b){return a+b},0), w:cur};
+  }
+  function fitNames(){
+    if(FITTING) return;
+    if(document.documentElement.lang!=='ar') return;
+    var els=LINES.map(function(l){ return document.querySelector(l.sel); });
+    if(!els[0]||!els[1]) return;
+    FITTING=true;
+    try{
+      applyLang('en');
+      var targets=els.map(function(e){ return e.getBoundingClientRect().width; });
+      applyLang('ar');
+      LINES.forEach(function(l,i){ fitOne(els[i],l,targets[i]); });
+    } finally { FITTING=false; }
+  }
+  var base=applyLang;
+  /* a fit solved while the page is still settling can be off; verify the result against the
+     width it was solved for and solve again if it moved (max 3 passes) */
+  var passes=0;
+  function checkFit(){
+    if(document.documentElement.lang!=='ar'||passes>3) return;
+    var bad=false;
+    LINES.forEach(function(l){
+      var el=document.querySelector(l.sel); if(!el) return;
+      var t=parseFloat(el.dataset.fitw||'0');
+      if(t>0 && Math.abs(el.getBoundingClientRect().width-t)>t*0.012) bad=true;
+    });
+    if(bad){ passes++; fitNames(); }
+  }
+  function schedule(){ passes=0; setTimeout(checkFit,400); setTimeout(checkFit,1300); setTimeout(checkFit,2600); }
+  applyLang=function(l){ base(l); fitNames(); schedule(); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){fitNames();schedule();});
+  else { fitNames(); schedule(); }
+  /* the fit must be redone once Alexandria is really loaded, or it is solved against the fallback */
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(fitNames,60); });
+  addEventListener('load',function(){ fitNames(); });
+  var rt;
+  addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(fitNames,180); });
+  window.__fitNames=fitNames;
+})();
+</script>
+<script>
+/* ===== page-wide fade-up: nothing pops into place =====
+   Everything that enters the viewport fades in and drifts up a little, in sequence inside its
+   section. It runs once per element and never re-runs on scroll back. With reduced motion the
+   script returns before anything is hidden, and the CSS also forces .rv visible. A sweep timer
+   guarantees nothing on screen can stay invisible if the observer misses it. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SELS=['.op-kicker','.op-lede','.op-actions','.op-social','.op-tick',
+            '#about .sub','#about .quote','#about .pic','#about .chips .chip','#about p',
+            '#svcGrid .grid-s > *','#filters .fbtn','#workGrid .card','#audios .card',
+            '.vo-gh','.vo-groups .card','#gal figure','footer > *'];
+  SELS.forEach(function(s){
+    document.querySelectorAll(s).forEach(function(el){
+      if(el.classList.contains('rv')||el.closest('.rv')||el.closest('#modal')) return;
+      el.classList.add('rv');
+    });
+  });
+  document.querySelectorAll('section, footer').forEach(function(sec){
+    var items=[].slice.call(sec.querySelectorAll('.rv:not(.in)'));
+    items.forEach(function(el,i){
+      if(!el.style.transitionDelay) el.style.transitionDelay=(Math.min(i,6)*0.07).toFixed(2)+'s';
+    });
+  });
+  function reveal(el){ el.classList.add('in'); }
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.rv').forEach(reveal); return;
+  }
+  var mio=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ reveal(en.target); mio.unobserve(en.target); } });
+  },{threshold:0.05,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv:not(.in)').forEach(function(el){ mio.observe(el); });
+  function sweep(){
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.height>0 && r.bottom>0 && r.top<innerHeight) reveal(el);
+    });
+  }
+  setTimeout(sweep,1200); setTimeout(sweep,3000); setTimeout(sweep,7000);
+  addEventListener('load',sweep);
+  /* the observer can miss an element during a fast flick, so sweep as the page scrolls too */
+  var st=0;
+  addEventListener('scroll',function(){ var now=Date.now(); if(now-st>180){ st=now; requestAnimationFrame(sweep); } },{passive:true});
+  /* if anything at all throws later, nothing may be left hidden */
+  addEventListener('error',function(){ document.querySelectorAll('.rv').forEach(reveal); });
+  document.querySelectorAll('#modal .rv').forEach(reveal);
+})();
+</script>
+
 </body>
 </html>

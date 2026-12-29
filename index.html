@@ -348,12 +348,12 @@ html[lang="ar"] .op-name span:last-child{font-size:clamp(1.15rem,6.2vw,2.5rem);l
   from{clip-path:inset(0 0 105% 0);transform:translateY(16%)}
   to{clip-path:inset(-40% -12% -40% -12%);transform:translateY(0)}
 }
-.t-yomna{left:3.5%;top:5%;font-size:clamp(2.6rem,21vw,6rem);letter-spacing:-.035em}
+.t-yomna{left:3.5%;top:4.5%;font-size:clamp(2.6rem,19.4vw,6rem);letter-spacing:-.035em}
 .t-yomna>i{animation-delay:.1s}
-.t-ayman{left:3.5%;top:16.5%;font-size:clamp(2.2rem,18vw,5.2rem);letter-spacing:.02em;
+.t-ayman{left:3.5%;top:15.5%;font-size:clamp(2.2rem,17.5vw,5.2rem);letter-spacing:.02em;
   color:transparent;-webkit-text-stroke:1.7px rgba(251,244,234,.95);filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
 .t-ayman>i{animation-delay:.24s}
-.t-third{left:3.5%;top:29%;font-size:clamp(2rem,14vw,3.6rem);color:var(--red);letter-spacing:-.01em}
+.t-third{left:3.5%;top:27.5%;font-size:clamp(2rem,14vw,3.6rem);color:var(--red);letter-spacing:-.01em}
 .t-third>i{animation-delay:.38s}
 html[lang="ar"] .op-type{font-family:var(--f-ar);font-weight:800;letter-spacing:0}
 html[lang="ar"] .op-type .w{line-height:1.26;overflow:visible;white-space:nowrap;width:max-content}
@@ -379,14 +379,14 @@ html[lang="ar"] .t-third{left:5%;top:31%;font-size:clamp(1.6rem,24vw,6.4rem);let
 .op-foot .op-kicker{display:flex;align-items:center;gap:10px}
 .op-foot .op-kicker::before{content:"";width:46px;height:1px;background:var(--red);display:block;flex:none}
 @media(min-width:900px){
-  .t-yomna{font-size:clamp(5rem,13.5vw,13rem);top:2.5%;left:3%}
-  .t-ayman{font-size:clamp(3.6rem,10.5vw,10rem);top:20%;left:5%}
-  .t-third{font-size:clamp(3rem,9.5vw,9rem);top:34.5%;left:3%}
+  .t-yomna{font-size:clamp(5rem,13.5vw,13rem);top:8.5%;left:3%}
+  .t-ayman{font-size:clamp(3.6rem,10.5vw,10rem);top:26%;left:5%}
+  .t-third{font-size:clamp(3rem,9.5vw,9rem);top:41.5%;left:3%}
   .op-tick{left:-46px;top:58%}
   .op-badge{top:41%;bottom:auto;right:6%}
   html[lang="ar"] .t-yomna{font-size:clamp(3rem,8.2vw,7.4rem);top:8%;left:7%}
   html[lang="ar"] .t-ayman{font-size:clamp(2.4rem,7.2vw,6.4rem);top:24%;left:7%}
-  html[lang="ar"] .t-third{font-size:clamp(2rem,6vw,5.2rem);top:39%;left:7%}
+  html[lang="ar"] .t-third{font-size:clamp(2rem,5.4vw,4.8rem);top:39%;left:7%}
 }
 @media(prefers-reduced-motion:reduce){.op-type .w>i{transform:none;clip-path:none;animation:none}.op-badge .ring{animation:none}}
 
@@ -400,6 +400,18 @@ html[lang="ar"] .t-third{left:5%;top:31%;font-size:clamp(1.6rem,24vw,6.4rem);let
              linear-gradient(to top,rgba(8,6,5,.97) 0%,rgba(8,6,5,.93) 22%,rgba(8,6,5,.74) 42%,rgba(8,6,5,.34) 60%,rgba(8,6,5,0) 78%)}
 .op-foot{position:absolute;left:0;right:0;bottom:0;z-index:7;
   padding:0 clamp(18px,5vw,48px) clamp(18px,3.6vh,34px);text-align:start;max-width:640px}
+/* dims her body under the foot too, so the copy stays readable over the photograph */
+.opening::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;z-index:6;pointer-events:none;
+  background:linear-gradient(to top,rgba(8,6,5,.95) 0%,rgba(8,6,5,.88) 30%,rgba(8,6,5,.6) 62%,rgba(8,6,5,0) 100%)}
+@media(max-width:560px){
+  .op-actions{gap:8px;margin-bottom:12px}
+  .op-actions .btn{padding:11px 15px;font-size:.82rem;gap:7px}
+  .op-actions .btn svg{width:14px;height:14px}
+  .op-social a{width:34px;height:34px}
+  .op-social svg{width:15px;height:15px}
+  .op-name2{font-size:1.55rem;margin-bottom:8px}
+  .op-lede{font-size:.82rem;line-height:1.5;margin-bottom:12px}
+}
 .op-kicker{margin:0 0 8px;padding:0;font-family:var(--f-en);font-size:.6rem;letter-spacing:.24em;
   text-transform:uppercase;color:rgba(251,244,234,.72)}
 .op-name2{margin:0 0 10px;font-family:var(--f-en-alt);font-weight:400;font-size:clamp(1.9rem,7.8vw,2.9rem);
@@ -427,7 +439,7 @@ html[data-theme="light"] body.at-top .top .ntool{color:#fbf4ea;border-color:rgba
   .op-foot{max-width:760px;padding:0 clamp(28px,6vw,72px) clamp(30px,5vh,54px)}
   .op-kicker{font-size:.66rem;letter-spacing:.28em;margin-bottom:12px}
   .op-name2{font-size:clamp(2.2rem,3.6vw,3.4rem);margin-bottom:14px}
-  .op-lede{font-size:clamp(.95rem,1.2vw,1.1rem);max-width:44ch;margin-bottom:22px}
+  .op-lede{font-size:clamp(.95rem,1.2vw,1.1rem);max-width:32ch;margin-bottom:22px}
   .op-actions{margin-bottom:18px}
   .op-social a{width:42px;height:42px}
   .op-name{top:clamp(120px,17svh,190px);left:4%}

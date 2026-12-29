@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Marhey:wght@400..700&family=Aref+Ruqaa:wght@400;700&family=Anton&family=Syne:wght@600..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Marhey:wght@400..700&family=Aref+Ruqaa:wght@400;700&family=Anton&family=Rubik:wght@900&family=Syne:wght@600..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#17120f; --ink-2:#211a16; --cream:#f3ece2; --cream-2:#e6dccd;
@@ -994,11 +994,45 @@ html[dir="rtl"] .op-stage{direction:ltr}
 /* real 44px controls, the circles keep their design size */
 #themeBtn,#langBtn{width:44px;height:44px}
 .op-social a{width:44px;height:44px}
-/* the Arabic hero in the face of the approved build: Baloo Bhaijaan 2 800 */
-html[lang="ar"] .op-type{font-family:var(--f-ar-h);font-weight:800;letter-spacing:0}
-html[lang="ar"] .op-type .w>i{font-weight:800;letter-spacing:0}
+/* the Arabic hero in the face that reads as the same typeface as Anton: Rubik 900 —
+   heavy, geometric, tight, flat terminals, and the hamza stays its own mark on the alef */
+html[lang="ar"] .op-type{font-family:"Rubik","Tajawal",sans-serif;font-weight:900;letter-spacing:0}
+html[lang="ar"] .op-type .w>i{font-weight:900;letter-spacing:0}
 /* the cut-out keeps the stage geometry in Arabic too */
 html[dir="rtl"] .op-cut{left:calc(50% - var(--fw) / 2 + var(--fw) * 0.080214);right:auto}
+/* Arabic sits on the English rows, at the English scale and left edge: one design, two scripts */
+html[lang="ar"] body .op-type .t-yomna{font-size:clamp(2.6rem,18.8vw,6rem)!important;top:4.5%!important;left:3.5%!important}
+html[lang="ar"] body .op-type .t-ayman{font-size:clamp(2.2rem,17vw,5.2rem)!important;top:15.5%!important;left:3.5%!important}
+html[lang="ar"] body .op-type .t-third{font-size:clamp(2rem,14vw,3.6rem)!important;top:27.5%!important;left:3.5%!important}
+@media(max-width:899px){
+  html[lang="ar"] body .op-type .t-yomna{font-size:clamp(2.5rem,17.4vw,4.4rem)!important;top:5.5%!important}
+  html[lang="ar"] body .op-type .t-ayman{font-size:clamp(2.1rem,15.6vw,4rem)!important;top:16%!important}
+  html[lang="ar"] body .op-type .t-third{font-size:clamp(1.75rem,12.8vw,3.2rem)!important;top:26%!important}
+}
+@media(min-width:900px){
+  html[lang="ar"] body .op-type .t-yomna{font-size:clamp(5rem,13.5vw,13rem)!important;top:8.5%!important;left:3%!important}
+  html[lang="ar"] body .op-type .t-ayman{font-size:clamp(3.6rem,10.5vw,10rem)!important;top:26%!important;left:5%!important}
+  html[lang="ar"] body .op-type .t-third{font-size:clamp(3rem,9.5vw,9rem)!important;top:41.5%!important;left:3%!important}
+}
+html[lang="ar"] body .op-type .w{line-height:1!important}
+
+/* Arabic sits on the English rows. Rubik's Arabic has a taller glyph body than Anton's
+   caps, so it is set at 0.78 of the English size to read at the same optical size and
+   to keep the same row pitch. UGC stays Anton in both languages. */
+html[lang="ar"] body .op-type .w{line-height:1!important}
+html[lang="ar"] body .op-type .t-yomna{font-size:clamp(2.03rem,14.66vw,4.68rem)!important;top:4.5%!important;left:3.5%!important}
+html[lang="ar"] body .op-type .t-ayman{font-size:clamp(1.72rem,13.26vw,4.06rem)!important;top:15.5%!important;left:3.5%!important}
+html[lang="ar"] body .op-type .t-third{font-family:"Anton",sans-serif!important;font-weight:400!important;font-size:clamp(2rem,14vw,3.6rem)!important;top:27.5%!important;left:3.5%!important}
+@media(max-width:899px){
+  html[lang="ar"] body .op-type .t-yomna{font-size:clamp(1.95rem,13.57vw,3.43rem)!important;top:5.5%!important}
+  html[lang="ar"] body .op-type .t-ayman{font-size:clamp(1.64rem,12.17vw,3.12rem)!important;top:16%!important}
+  html[lang="ar"] body .op-type .t-third{font-size:clamp(1.75rem,12.8vw,3.2rem)!important;top:26%!important}
+}
+@media(min-width:900px){
+  html[lang="ar"] body .op-type .t-yomna{font-size:clamp(3.9rem,10.53vw,10.14rem)!important;top:8.5%!important;left:3%!important}
+  html[lang="ar"] body .op-type .t-ayman{font-size:clamp(2.81rem,8.19vw,7.8rem)!important;top:26%!important;left:5%!important}
+  html[lang="ar"] body .op-type .t-third{font-size:clamp(3rem,9.5vw,9rem)!important;top:41.5%!important;left:3%!important}
+}
 
 </style>
 </head>
@@ -1611,7 +1645,7 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
 })();
 
 </script>
+
+<!-- build: hero restored, arabic Rubik 900 -->
 </body>
 </html>
-
-<!-- build: hero restored 29 Dec 23:12 -->

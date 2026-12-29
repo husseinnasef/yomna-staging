@@ -915,6 +915,44 @@ html[dir="rtl"] .op-type .w{text-align:left}
 html[dir="rtl"] .op-stage{direction:ltr}
 html[dir="rtl"] .op-type{z-index:8}
 html[dir="rtl"] .op-frame,html[dir="rtl"] .op-cut{z-index:2}
+/* Arabic: no tracking anywhere (it pulls the joins apart), and headings set in a face that shapes Arabic */
+html[lang="ar"] *,html[dir="rtl"] *{letter-spacing:0!important;word-spacing:normal!important;font-kerning:normal}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .shead h2,html[lang="ar"] .op-kicker,
+html[lang="ar"] .chip,html[lang="ar"] .fbtn,html[lang="ar"] .tag,html[lang="ar"] .vo-gh,html[lang="ar"] .btn,
+html[lang="ar"] .op-tick,html[lang="ar"] .brand,html[lang="ar"] .lnk b{font-family:var(--f-ar-h)}
+html[lang="ar"] .quote,html[lang="ar"] .op-lede,html[lang="ar"] p{letter-spacing:0!important}
+/* the toggle label sits centred in its circle, both languages */
+#langBtn{display:grid;place-items:center;padding:0;line-height:1}
+#langTxt{display:block;line-height:1;transform:translateY(0)}
+#themeBtn{display:grid;place-items:center;padding:0}
+#themeBtn svg{display:block}
+#themeBtn svg{position:static;margin:auto;align-self:center;justify-self:center;width:19px;height:19px}
+/* ================= v7 — Arabic typography as a system ================= */
+/* Arabic needs its own leading: the marks above and below the baseline need room */
+html[lang="ar"] body,html[lang="ar"] p,html[lang="ar"] .op-lede,html[lang="ar"] .cap,
+html[lang="ar"] li,html[lang="ar"] .lnk small,html[lang="ar"] .mcap{line-height:1.85}
+html[lang="ar"] .quote{line-height:1.9}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .shead h2,
+html[lang="ar"] .vo-gh,html[lang="ar"] .cbox h2{line-height:1.3;padding-block:.12em}
+html[lang="ar"] .op-type .w{line-height:1.32}
+html[lang="ar"] .op-name2{line-height:1.4}
+/* a little more air between Arabic blocks, which read tighter than Latin */
+html[lang="ar"] .shead{margin-bottom:clamp(30px,4.6vw,50px)}
+html[lang="ar"] .shead h2+ p{margin-top:2px}
+html[lang="ar"] .svc h3{margin-bottom:10px}
+html[lang="ar"] .card .cap{margin-top:8px}
+html[lang="ar"] .cbox p{margin-block:14px 20px}
+html[lang="ar"] .op-lede{margin-bottom:16px}
+html[lang="ar"] .vo-gh{margin-bottom:14px}
+/* anchor jumps should not park a heading under the fixed header */
+section[id],main{scroll-margin-top:74px}
+html{scroll-padding-top:74px}
+/* RTL had flipped the cut-out to the far side, leaving the backdrop photo showing as a second her */
+html[dir="rtl"] .op-cut{left:0;right:auto;z-index:6}
+html[dir="rtl"] .op-frame{z-index:1}
+html[dir="rtl"] .op-type{z-index:5}
+/* a heading that the page jumps to must clear the fixed header */
+section[id]{scroll-margin-top:84px}
 
 </style>
 </head>

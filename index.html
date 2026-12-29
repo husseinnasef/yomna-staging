@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Marhey:wght@400..700&family=Aref+Ruqaa:wght@400;700&family=Anton&family=Syne:wght@600..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Fraunces:wght@400;600;900&family=Marhey:wght@400..700&family=Aref+Ruqaa:wght@400;700&family=Anton&family=Syne:wght@600..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#17120f; --ink-2:#211a16; --cream:#f3ece2; --cream-2:#e6dccd;
@@ -983,6 +983,49 @@ html[lang="ar"] .op-type .w{line-height:1.36}
 /* the floating button uses the hero's green, with a light icon on it */
 .wa-fab{background:var(--moss);color:#f6f2e9}
 .wa-fab:hover,.wa-fab:focus-visible{background:color-mix(in srgb,var(--moss) 88%,#000)}
+
+/* ================= v10 — the English hero face restored, Arabic matched to it ================= */
+/* the English hero goes back to the face it had before the type overhaul: Fraunces */
+html[lang="en"] .op-type{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-weight:400}
+/* UGC is Latin: it keeps the English face on both languages */
+.t-third{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-weight:400}
+/* Arabic: the same scale, the same positions, the same tightness as the English lines */
+html[lang="ar"] .op-type{font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;font-weight:800}
+html[lang="ar"] .op-type .w{line-height:.95}
+html[lang="ar"] .op-type .w>i{font-weight:800;letter-spacing:0}
+html[lang="ar"] .t-yomna{font-size:clamp(2.6rem,18.8vw,6rem);left:3.5%;top:4.5%;font-weight:800;letter-spacing:0}
+html[lang="ar"] .t-ayman{font-size:clamp(2.2rem,17vw,5.2rem);left:3.5%;top:15.5%;font-weight:800;letter-spacing:0}
+html[lang="ar"] .t-third{font-size:clamp(2rem,14vw,3.6rem);left:3.5%;top:27.5%;letter-spacing:-.01em}
+@media(min-width:900px){
+  html[lang="ar"] .t-yomna{font-size:clamp(5rem,13.5vw,13rem);top:8.5%;left:3%}
+  html[lang="ar"] .t-ayman{font-size:clamp(3.6rem,10.5vw,10rem);top:26%;left:5%}
+  html[lang="ar"] .t-third{font-size:clamp(3rem,9.5vw,9rem);top:41.5%;left:3%}
+}
+
+/* v11 — Arabic lines take the English scale and positions exactly */
+html[lang="ar"] .t-third,html[lang="ar"] .t-third>i{font-weight:400}
+@media(max-width:899px){
+  html[lang="ar"] .op-type .t-yomna{font-size:clamp(2.6rem,18.6vw,4.6rem)!important;left:3.5%;top:4.5%}
+  html[lang="ar"] .op-type .t-ayman{font-size:clamp(2.2rem,17vw,4.2rem)!important;left:3.5%;top:15.5%}
+  html[lang="ar"] .op-type .t-third{font-size:clamp(2rem,14vw,3.6rem)!important;left:3.5%;top:27.5%}
+}
+@media(min-width:900px){
+  html[lang="ar"] .op-type .t-yomna{font-size:clamp(5rem,15.5vw,14rem);left:3%;top:8.5%}
+  html[lang="ar"] .op-type .t-ayman{font-size:clamp(3.8rem,12vw,10.5rem);left:5%;top:26%}
+  html[lang="ar"] .op-type .t-third{font-size:clamp(3rem,10vw,8.6rem);left:3%;top:41.5%}
+}
+
+html[lang="ar"] .op-type .t-third,html[lang="ar"] .op-type .t-third>i{font-weight:400;letter-spacing:-.01em}
+
+/* v12 — the Arabic lines drop a little so the hamza clears the line above */
+@media(max-width:899px){
+  html[lang="ar"] .op-type .t-ayman{top:18.5%}
+  html[lang="ar"] .op-type .t-third{top:30.5%}
+}
+@media(min-width:900px){
+  html[lang="ar"] .op-type .t-ayman{top:29.5%}
+  html[lang="ar"] .op-type .t-third{top:45%}
+}
 
 </style>
 </head>

@@ -337,17 +337,49 @@ html[data-theme="light"] .i-sun{display:none}
 html[lang="ar"] .op-name{line-height:1;letter-spacing:0}
 html[lang="ar"] .op-name span:first-child{font-size:clamp(2.6rem,15.4vw,7rem)}
 html[lang="ar"] .op-name span:last-child{font-size:clamp(1.15rem,6.2vw,2.5rem);letter-spacing:0}
-.op-big{position:absolute;z-index:2;left:50%;top:21%;transform:translate(-50%,-50%);
-  width:100%;text-align:center;pointer-events:none;user-select:none;
-  font-family:var(--f-d);color:rgba(251,244,234,.94);line-height:.78;
-  font-size:clamp(8rem,44vw,26rem);letter-spacing:-.035em;white-space:nowrap;
-  text-shadow:0 6px 60px rgba(0,0,0,.5)}
-html[lang="ar"] .op-big{display:none}
+/* ---- hero type composition: solid / outline / cropped, with editorial furniture ---- */
+:root{--red:#d94b3d}
+.op-type{position:absolute;inset:0;z-index:2;pointer-events:none;user-select:none;
+  font-family:var(--f-d);color:#fbf4ea}
+.op-type .w{position:absolute;display:block;overflow:hidden;line-height:.8}
+.op-type .w>i{display:block;font-style:normal;transform:translateY(114%);
+  animation:riseIn 1.2s cubic-bezier(.19,1,.22,1) forwards}
+@keyframes riseIn{to{transform:translateY(0)}}
+.t-yomna{left:2%;top:5%;font-size:clamp(4.2rem,23vw,15rem);letter-spacing:-.03em}
+.t-yomna>i{animation-delay:.1s}
+.t-ayman{left:7%;top:13.4%;font-size:clamp(3.2rem,18vw,11.4rem);letter-spacing:.03em;
+  color:transparent;-webkit-text-stroke:1.3px rgba(251,244,234,.92)}
+.t-ayman>i{animation-delay:.24s}
+.t-third{left:-8%;top:23%;font-size:clamp(3.6rem,26vw,16rem);color:var(--red);letter-spacing:-.01em}
+.t-third>i{animation-delay:.38s}
+html[lang="ar"] .op-type{font-family:"Reem Kufi",var(--f-ar-d);font-weight:600}
+html[lang="ar"] .t-yomna{left:5%;top:7%;font-size:clamp(3.4rem,32vw,10rem);letter-spacing:0}
+html[lang="ar"] .t-ayman{left:12%;top:20%;font-size:clamp(2.8rem,26vw,8rem);letter-spacing:0}
+html[lang="ar"] .t-third{left:-4%;top:31%;font-size:clamp(2.4rem,24vw,7.4rem);letter-spacing:0}
+
+/* editorial furniture */
+.op-tick{position:absolute;z-index:2;left:15px;top:50%;transform:translateY(-50%) rotate(-90deg);
+  transform-origin:center;font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;
+  font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,244,234,.62);
+  white-space:nowrap;pointer-events:none}
+.op-badge{position:absolute;z-index:5;right:5%;bottom:23%;width:62px;height:62px;border-radius:50%;
+  display:grid;place-items:center;color:#fbf4ea;pointer-events:none}
+.op-badge .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(217,75,61,.85);
+  animation:spin 26s linear infinite}
+.op-badge .mono{font-family:var(--f-d);font-size:1.02rem;letter-spacing:.02em;line-height:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.op-noise{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.op-foot .op-kicker{display:flex;align-items:center;gap:10px}
+.op-foot .op-kicker::before{content:"";width:46px;height:1px;background:var(--red);display:block;flex:none}
+@media(prefers-reduced-motion:reduce){.op-type .w>i{transform:none}.op-badge .ring{animation:none}}
+
 .op-cut{position:absolute;z-index:3;max-width:none;max-height:none;object-fit:contain;object-position:bottom;
   left:calc(50% - var(--fw) / 2 + var(--fw) * 0.080214);top:calc(var(--fw) * 0.036542);
   width:calc(var(--fw) * 0.744207);height:calc(var(--fw) * 1.213012)}
 .op-scrim{position:absolute;inset:0;z-index:4;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(8,6,5,.66) 0%,rgba(8,6,5,.18) 16%,rgba(8,6,5,0) 30%),
+  background:radial-gradient(120% 90% at 50% 40%,rgba(8,6,5,0) 42%,rgba(8,6,5,.55) 100%),
+             linear-gradient(to bottom,rgba(8,6,5,.62) 0%,rgba(8,6,5,.14) 16%,rgba(8,6,5,0) 30%),
              linear-gradient(to top,rgba(8,6,5,.97) 0%,rgba(8,6,5,.93) 22%,rgba(8,6,5,.74) 42%,rgba(8,6,5,.34) 60%,rgba(8,6,5,0) 78%)}
 .op-foot{position:absolute;left:0;right:0;bottom:0;z-index:5;
   padding:0 clamp(18px,5vw,48px) clamp(18px,3.6vh,34px);text-align:start;max-width:640px}
@@ -464,9 +496,16 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
     <div class="op-frame">
       <img class="op-photo" src="assets/p/hero.jpg" alt="" aria-hidden="true" width="1122" height="1402" fetchpriority="high">
     </div>
-    <div class="op-big" aria-hidden="true"><span data-ar="يُمنى" data-en="Yomna">Yomna</span></div>
+    <div class="op-type" aria-hidden="true">
+      <span class="w t-yomna"><i data-ar="يُمنى" data-en="Yomna">Yomna</i></span>
+      <span class="w t-ayman"><i data-ar="أيمن" data-en="Ayman">Ayman</i></span>
+      <span class="w t-third"><i data-ar="فويس" data-en="UGC">UGC</i></span>
+    </div>
+    <p class="op-tick" aria-hidden="true">UGC creator · model · voice-over</p>
     <img class="op-cut" src="assets/p/cutout.webp" alt="Yomna Ayman" width="835" height="1361" fetchpriority="high">
   </div>
+  <div class="op-noise" aria-hidden="true"></div>
+  <div class="op-badge" aria-hidden="true"><span class="ring"></span><span class="mono">YA</span></div>
   <div class="op-scrim" aria-hidden="true"></div>
   <div class="op-foot">
     <p class="op-kicker" data-ar="صانعة محتوى UGC · موديل · فويس أوفر" data-en="UGC Creator · Model · Voice-over">UGC Creator · Model · Voice-over</p>

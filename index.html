@@ -496,11 +496,10 @@ html[lang="ar"] body{line-height:1.85}
 .op-lede,.shead p,.svc p,.sub{text-wrap:pretty}
 
 /* ===== motion pass ===== */
-.rv.rvi{opacity:1;transform:none;clip-path:inset(0 0 100% 0);
-  transition:clip-path 1.15s cubic-bezier(.19,1,.22,1)}
-.rv.rvi.in{clip-path:inset(0 0 0 0)}
-.rv.rvi img{transform:scale(1.09);transition:transform 1.7s cubic-bezier(.19,1,.22,1)}
-.rv.rvi.in img{transform:none}
+.rv.rvi{opacity:1;transform:none;clip-path:none}
+.rv.rvi img{clip-path:inset(0 0 100% 0);transform:scale(1.09);
+  transition:clip-path 1.15s cubic-bezier(.19,1,.22,1),transform 1.7s cubic-bezier(.19,1,.22,1)}
+.rv.rvi.in img{clip-path:inset(0 0 0 0);transform:none}
 .shead.rvh h2{clip-path:inset(0 0 105% 0);transform:translateY(.3em);
   transition:clip-path 1.05s cubic-bezier(.19,1,.22,1),transform 1.05s cubic-bezier(.19,1,.22,1)}
 .shead.rvh.in h2{clip-path:inset(0 0 -5% 0);transform:none}

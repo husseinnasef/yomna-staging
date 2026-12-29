@@ -816,6 +816,52 @@ body.scrolled .top .brand{opacity:1;visibility:visible;transform:none;pointer-ev
   transition:opacity .5s ease,transform .5s cubic-bezier(.19,1,.22,1),visibility 0s}
 @media(prefers-reduced-motion:reduce){.top .brand,body.scrolled .top .brand{transition:none!important}}
 
+/* ================= v4 — liquid glass header, moss accent ================= */
+/* the scrolled header is glass: content slides under it instead of behind a black band */
+body.scrolled .top.solid,
+html[data-theme] body .top.solid{
+  background:color-mix(in srgb,var(--bg) 60%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(1.55);
+  backdrop-filter:blur(20px) saturate(1.55);
+  border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 34px -18px rgba(0,0,0,.55);
+}
+html[data-theme="light"] body.scrolled .top.solid,
+html[data-theme="light"] body .top.solid{
+  background:color-mix(in srgb,var(--bg) 64%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 12px 34px -20px rgba(27,21,18,.30);
+}
+/* no backdrop-filter: fall back to a near-solid header so text stays readable */
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  body.scrolled .top.solid,
+  html[data-theme] body .top.solid{background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
+}
+/* keep the header text and the two toggles legible over whatever passes underneath */
+body.scrolled .top .brand,body.scrolled .top nav a{text-shadow:0 1px 2px rgba(0,0,0,.28)}
+html[data-theme="light"] body.scrolled .top .brand,
+html[data-theme="light"] body.scrolled .top nav a{text-shadow:0 1px 2px rgba(255,255,255,.55)}
+body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent)}
+
+/* hero accent word: the green of the foliage in her photo (sampled from assets/p/hero.jpg) */
+:root{--moss:#64823f}
+.t-third,.t-third>i,html[lang="ar"] .t-third,html[lang="ar"] .t-third>i{color:var(--moss)}
+/* the site switches backdrop-filter off on phones for GPU reasons; the scrolled header
+   is one small fixed strip, so it keeps its glass there (and the blur stays modest) */
+@media (hover:none),(max-width:900px){
+  body.scrolled .top.solid,
+  html[data-theme] body .top.solid{
+    background:color-mix(in srgb,var(--bg) 60%,transparent)!important;
+    -webkit-backdrop-filter:blur(16px) saturate(1.5)!important;
+    backdrop-filter:blur(16px) saturate(1.5)!important;
+  }
+  html[data-theme="light"] body.scrolled .top.solid,
+  html[data-theme="light"] body .top.solid{background:color-mix(in srgb,var(--bg) 64%,transparent)!important}
+  @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+    body.scrolled .top.solid,
+    html[data-theme] body .top.solid{background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1199,16 +1245,29 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
     brand.appendChild(dot);
   }
 
-  /* the wordmark belongs to the scrolled page, not to the top of it */
-  var heroEl=document.querySelector('.opening'), brandShown=false;
+  /* the wordmark belongs to the scrolled page, not to the top of it.
+     plain scroll listener, small threshold: nothing else decides it. */
+  var brandShown=false;
   function brandToggle(){
-    var thr=heroEl?heroEl.offsetHeight-90:innerHeight*0.8;
-    var on=window.scrollY>Math.max(140,thr);
+    var y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+    var on=y>40;
     if(on!==brandShown){brandShown=on;body.classList.toggle('scrolled',on);}
   }
-  window.addEventListener('scroll',brandToggle,{passive:true});
-  addEventListener('resize',brandToggle,{passive:true});
+  var brandRAF=0;
+  function brandQueue(){
+    if(brandRAF) return;
+    brandRAF=requestAnimationFrame(function(){brandRAF=0;brandToggle();});
+  }
+  addEventListener('scroll',brandQueue,{passive:true});
+  addEventListener('resize',brandQueue,{passive:true});
+  addEventListener('orientationchange',brandQueue,{passive:true});
+  addEventListener('pageshow',brandToggle);
+  addEventListener('load',brandToggle);
+  addEventListener('hashchange',brandToggle);
+  document.addEventListener('visibilitychange',brandToggle);
+  if(window.visualViewport){try{visualViewport.addEventListener('resize',brandQueue,{passive:true});}catch(e){}}
   brandToggle();
+  setTimeout(brandToggle,300);
 
   /* which section the reader is in */
   var navLinks=[].slice.call(document.querySelectorAll('.top nav a'));

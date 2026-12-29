@@ -345,7 +345,7 @@ html[lang="ar"] .op-name span:last-child{font-size:clamp(1.15rem,6.2vw,2.5rem);l
 .op-type .w>i{display:block;font-style:normal;transform:translateY(114%);
   animation:riseIn 1.2s cubic-bezier(.19,1,.22,1) forwards}
 @keyframes riseIn{to{transform:translateY(0)}}
-.t-yomna{left:2%;top:4.5%;font-size:clamp(4.6rem,26.5vw,16.5rem);letter-spacing:-.03em}
+.t-yomna{left:2%;top:5.5%;font-size:clamp(4.6rem,26.5vw,16.5rem);letter-spacing:-.03em}
 .t-yomna>i{animation-delay:.1s}
 .t-ayman{left:6%;top:15.2%;font-size:clamp(3.4rem,20.5vw,12.6rem);letter-spacing:.03em;
   color:transparent;-webkit-text-stroke:1.7px rgba(251,244,234,.95);filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
@@ -353,20 +353,20 @@ html[lang="ar"] .op-name span:last-child{font-size:clamp(1.15rem,6.2vw,2.5rem);l
 .t-third{left:-9%;top:25.5%;font-size:clamp(3.8rem,30vw,17.5rem);color:var(--red);letter-spacing:-.01em}
 .t-third>i{animation-delay:.38s}
 html[lang="ar"] .op-type{font-family:"Reem Kufi",var(--f-ar-d);font-weight:600}
-html[lang="ar"] .t-yomna{left:5%;top:6%;font-size:clamp(3.6rem,34vw,11rem);letter-spacing:0}
-html[lang="ar"] .t-ayman{left:11%;top:19%;font-size:clamp(3rem,28vw,9rem);letter-spacing:0}
-html[lang="ar"] .t-third{left:-3%;top:30%;font-size:clamp(2.6rem,26vw,8.2rem);letter-spacing:0}
+html[lang="ar"] .t-yomna{left:5%;top:6%;font-size:clamp(3.6rem,34vw,14rem);letter-spacing:0}
+html[lang="ar"] .t-ayman{left:11%;top:19%;font-size:clamp(3rem,28vw,12rem);letter-spacing:0}
+html[lang="ar"] .t-third{left:-3%;top:30%;font-size:clamp(2.6rem,26vw,11rem);letter-spacing:0}
 
 /* editorial furniture */
-.op-tick{position:absolute;z-index:2;right:13px;top:46%;transform:translateY(-50%) rotate(-90deg);
+.op-tick{position:absolute;z-index:2;left:13px;top:58%;transform:translateY(-50%) rotate(-90deg);
   transform-origin:center;font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;
   font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,244,234,.8);
   white-space:nowrap;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .op-badge{position:absolute;z-index:5;right:4.5%;top:31%;width:62px;height:62px;border-radius:50%;
   display:grid;place-items:center;color:#fbf4ea;pointer-events:none}
-.op-badge .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(217,75,61,.85);
-  animation:spin 26s linear infinite}
-.op-badge .mono{font-family:var(--f-d);font-size:1.02rem;letter-spacing:.02em;line-height:1}
+.op-badge .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(251,244,234,.5)}
+.op-badge .mono{font-family:var(--f-d);font-size:1.18rem;letter-spacing:.02em;line-height:1}
+.op-badge .ring2{position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(217,75,61,.9);animation:spin 26s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .op-noise{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -505,7 +505,7 @@ section{padding:clamp(40px,6vw,76px) clamp(18px,5vw,40px)}
     <img class="op-cut" src="assets/p/cutout.webp" alt="Yomna Ayman" width="835" height="1361" fetchpriority="high">
   </div>
   <div class="op-noise" aria-hidden="true"></div>
-  <div class="op-badge" aria-hidden="true"><span class="ring"></span><span class="mono">YA</span></div>
+  <div class="op-badge" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="mono">YA</span></div>
   <div class="op-scrim" aria-hidden="true"></div>
   <div class="op-foot">
     <p class="op-kicker" data-ar="صانعة محتوى UGC · موديل · فويس أوفر" data-en="UGC Creator · Model · Voice-over">UGC Creator · Model · Voice-over</p>

@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&family=Marhey:wght@300..700&family=Aref+Ruqaa:wght@400;700&family=Anton&family=Syne:wght@400..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300..700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Marhey:wght@400..700&family=Aref+Ruqaa:wght@400;700&family=Anton&family=Syne:wght@600..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#17120f; --ink-2:#211a16; --cream:#f3ece2; --cream-2:#e6dccd;
@@ -38,7 +38,7 @@
   --card:rgba(255,255,255,.035); --card-line:rgba(243,236,226,.10);
   --shadow:0 30px 80px -40px rgba(0,0,0,.9);
   --r:22px; --maxw:1180px;
-  --f-ar:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif; --f-ar-d:"Rakkas","Aref Ruqaa","Amiri",serif; --f-ar-c:"Aref Ruqaa","Amiri",serif;
+  --f-ar:"Tajawal",system-ui,sans-serif; --f-ar-d:"Rakkas","Aref Ruqaa","Amiri",serif; --f-ar-c:"Aref Ruqaa","Amiri",serif;
   --f-en:"Manrope",system-ui,sans-serif; --f-en-d:"Fraunces","Instrument Serif",Georgia,serif; --f-en-alt:"Instrument Serif",Georgia,serif;
   --f-d:var(--f-ar-d); --f-b:var(--f-ar);
 }
@@ -862,6 +862,60 @@ body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent
   }
 }
 
+/* ================= v5 — work viewer ================= */
+.modal .vnav-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px;pointer-events:none;z-index:3}
+.vnav{pointer-events:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:#f3ece2;background:rgba(20,16,14,.46);border:1px solid rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:transform .25s cubic-bezier(.19,1,.22,1),background .25s}
+.vnav:hover,.vnav:focus-visible{transform:scale(1.08);background:rgba(20,16,14,.66);outline:none}
+.vnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vnav-wrap.one{display:none}
+html[dir="rtl"] .vprev svg,html[dir="rtl"] .vnext svg{transform:scaleX(-1)}
+.vfoot{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;min-height:16px}
+.vcount{font-size:.7rem;letter-spacing:.16em;color:rgba(243,236,226,.7);font-variant-numeric:tabular-nums}
+.vdots{display:flex;gap:6px}
+.vdots i{width:5px;height:5px;border-radius:50%;background:currentColor;color:#f3ece2;opacity:.3;
+  transition:opacity .25s,transform .25s}
+.vdots i.on{opacity:.95;transform:scale(1.4)}
+html.modal-open,html.modal-open body{overflow:hidden}
+@media (max-width:520px){
+  .vnav{width:40px;height:40px;background:rgba(20,16,14,.34);border-color:rgba(255,255,255,.18)}
+  .modal .vnav-wrap{padding:0 4px}
+}
+
+/* ================= v6 — audit fixes ================= */
+/* light theme: the popup caption and its close button were cream on cream */
+html[data-theme="light"] .modal .mcap{color:#2a211c}
+html[data-theme="light"] .modal .close{color:#2a211c;border-color:rgba(27,21,18,.4)}
+/* light theme: chips were 2.1:1 on cream */
+html[data-theme="light"] .chip{color:#7a5238;border-color:rgba(122,82,56,.38)}
+/* a vertical reel should fill the frame, not sit in a strip */
+.modal video{width:100%;height:auto;aspect-ratio:9/16;max-height:min(78svh,700px);object-fit:contain;
+  background:#000;border-radius:18px}
+.modal img.zoom{max-height:min(78svh,700px)}
+/* tap targets: the look stays, the hit area grows to 44px */
+#themeBtn,#langBtn{position:relative}
+#themeBtn::after,#langBtn::after{content:"";position:absolute;inset:-3px;border-radius:50%}
+.op-social a{position:relative}
+.op-social a::after{content:"";position:absolute;inset:-3px;border-radius:999px}
+.fbtn{padding:10px 17px}
+.modal .close{width:40px;height:40px;position:absolute}
+.modal .close::after{content:"";position:absolute;inset:-2px;border-radius:50%}
+/* the visible hero name is the page heading now: no browser h1 styling */
+h1.op-type{margin:0;padding:0;font-weight:400;font-size:inherit;line-height:inherit;letter-spacing:inherit;text-transform:none}
+/* real 44px controls (the circle itself grows, the design stays the same) */
+#themeBtn,#langBtn{width:44px;height:44px}
+.op-social a{width:44px;height:44px}
+/* the hero's big type and the header chrome are compositions pinned to physical sides:
+   keep them exactly as approved while the document itself stays RTL for the copy */
+html[dir="rtl"] .op-type,html[dir="rtl"] .top{direction:ltr}
+html[dir="rtl"] .op-type .w{text-align:left}
+html[dir="rtl"] .op-stage{direction:ltr}
+html[dir="rtl"] .op-type{z-index:8}
+html[dir="rtl"] .op-frame,html[dir="rtl"] .op-cut{z-index:2}
+
 </style>
 </head>
 <body>
@@ -873,7 +927,7 @@ body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent
   <a class="brand" href="#home"><span data-ar="يُمنى أيمن" data-en="Yomna Ayman">Yomna Ayman</span></a>
   <nav aria-label="Sections">
     <a href="#work" data-ar="شغلي" data-en="Work">Work</a>
-    <a href="#voiceover" data-ar="فويس أوفر" data-en="Voice">Voice</a>
+    <a href="#voiceover" data-ar="فويس أوفر" data-en="Voice-over">Voice-over</a>
     <a href="#about" data-ar="عني" data-en="About">About</a>
     <a href="#services" data-ar="الخدمات" data-en="Services">Services</a>
     <a href="#gallery" data-ar="صور" data-en="Photos">Photos</a>
@@ -891,12 +945,12 @@ body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent
     <div class="op-frame">
       <img class="op-photo" src="assets/p/hero.jpg" alt="" aria-hidden="true" width="1122" height="1402" fetchpriority="high">
     </div>
-    <div class="op-type" aria-hidden="true">
+    <h1 class="op-type">
       <span class="w t-yomna"><i data-ar="يُمنى" data-en="Yomna">Yomna</i></span>
       <span class="w t-ayman"><i data-ar="أيمن" data-en="Ayman">Ayman</i></span>
-      <span class="w t-third"><i data-ar="فويس" data-en="UGC">UGC</i></span>
+      <span class="w t-third" aria-hidden="true"><i data-ar="فويس" data-en="UGC">UGC</i></span>
     </div>
-    <p class="op-tick" aria-hidden="true">UGC · model · voice</p>
+    <p class="op-tick" aria-hidden="true" data-ar="UGC · موديل · فويس" data-en="UGC · model · voice">UGC · model · voice</p>
     <img class="op-cut" src="assets/p/cutout.webp" alt="Yomna Ayman" width="835" height="1361" fetchpriority="high">
   </div>
   <div class="op-noise" aria-hidden="true"></div>
@@ -904,7 +958,7 @@ body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent
   <div class="op-scrim" aria-hidden="true"></div>
   <div class="op-foot">
     <p class="op-kicker" data-ar="صانعة محتوى UGC · موديل · فويس أوفر" data-en="UGC Creator · Model · Voice-over">UGC Creator · Model · Voice-over</p>
-    <h1 class="op-name2"><span data-ar="يُمنى أيمن" data-en="Yomna Ayman">Yomna Ayman</span></h1>
+    <p class="op-name2" aria-hidden="true"><span data-ar="يُمنى أيمن" data-en="Yomna Ayman">Yomna Ayman</span></p>
     <p class="op-lede" data-ar="صانعة محتوى UGC وموديل محترفة. بقدّم المنتجات بشكل كرييتف، من الفكرة والسكريبت للتصوير والمونتاج." data-en="A UGC creator and professional model. I put products in front of people creatively, from the idea and the script to the shoot and the edit.">A UGC creator and professional model. I put products in front of people creatively, from the idea and the script to the shoot and the edit.</p>
     <div class="op-actions">
       <a class="btn primary" href="https://wa.me/201090815216" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-4.9-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.2.3 0 .5.2.4.8 1.3 1.6 2 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span data-ar="تواصل على واتساب" data-en="Message on WhatsApp">تواصل على واتساب</span></a>
@@ -927,7 +981,7 @@ body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent
   <div class="about">
     <div class="pic rv">
       <img src="assets/p/16.jpg" alt="Yomna Ayman" width="1080" height="1080">
-      <span class="tag">UGC · MODEL</span>
+      <span class="tag" data-ar="UGC · موديل" data-en="UGC · MODEL">UGC · MODEL</span>
     </div>
     <div class="rv">
       <p class="quote" data-html-ar="أنا <b>يُمنى أيمن</b>، صانعة محتوى <b>UGC</b> <b>وموديل محترفة</b>. عندي ستوديو في البيت مجهّز بأحدث التقنيات لتصوير صور وفيديوهات بجودة عالية. لو محتاجين حد يقدّم منتجاتكم بشكل كرييتف، أنا هنا أساعدكم." data-html-en="I'm <b>Yomna Ayman</b>, a <b>UGC creator</b> and <b>professional model</b>. I have a home studio equipped with the latest technology for high-quality photo and video production. If you need someone to promote your products creatively, I'm here to help.">أنا <b>يُمنى أيمن</b>، صانعة محتوى <b>UGC</b> <b>وموديل محترفة</b>. عندي ستوديو في البيت مجهّز بأحدث التقنيات لتصوير صور وفيديوهات بجودة عالية. لو محتاجين حد يقدّم منتجاتكم بشكل كرييتف، أنا هنا أساعدكم.</p>
@@ -946,7 +1000,7 @@ body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent
 
 <section id="services">
   <div class="shead">
-    <h2 data-ar="بقدّم إيه" data-en="What I do">بقدّم إيه</h2>
+    <h2 data-ar="الخدمات" data-en="Services">الخدمات</h2>
     <p data-ar="خدمات بتشتغل للبراندات اللي بتبيع منتج محتاج حد يعرضه صح." data-en="Services built for brands whose product needs someone to show it right.">خدمات بتشتغل للبراندات اللي بتبيع منتج محتاج حد يعرضه صح.</p>
     <span class="rule"></span>
   </div>
@@ -989,7 +1043,7 @@ body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent
 
 <section id="gallery">
   <div class="shead">
-    <h2 data-ar="صور" data-en="Stills">صور</h2>
+    <h2 data-ar="صور" data-en="Photos">صور</h2>
     <p data-ar="من تصويري، موديل ومحتوى." data-en="From my shoots, modelling and content.">من تصويري — موديل ومحتوى.</p>
     <span class="rule"></span>
   </div>
@@ -1029,7 +1083,7 @@ const SVC=[
  {ic:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.6-3.6 4-5.4 7-5.4s5.4 1.8 7 5.4"/>', ar:['موديل','تمثيل البراند في الصور والفيديوهات والحملات.'], en:['Modeling','Representing a brand in photos, videos and campaigns.']},
  {ic:'<path d="M12 4v10"/><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>', ar:['فويس أوفر','تعليق صوتي للإعلانات والقصص وفيديوهات الموشن جرافيك.'], en:['Voice-over','Ads, storytelling and motion-graphics videos.']},
  {ic:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/>', ar:['محتوى ريلز','أفكار وريلز قصيرة لمنصات السوشيال ميديا.'], en:['Reels content','Ideas and short-form videos for social platforms.']},
- {ic:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>', ar:['ستوديو جاهز','استوديو مجهّز بأحدث التقنيات، يعني تصوير من غير تأخير.'], en:['A ready studio','The latest gear at home, so a shoot never waits on a location.']}
+ {ic:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>', ar:['ستوديو جاهز','أحدث المعدات في البيت، عشان التصوير ما يتأجلش عشان مكان.'], en:['A ready studio','The latest gear at home, so a shoot never waits on a location.']}
 ];
 const WORK=[
  {id:'Dfm0HUSoPxu',cat:'ugc',tag:'UGC · SKINCARE',ar:'روتين عنايتي ببشرتي مع منتجات Kiara 🩷',en:'My skincare routine with Kiara products 🩷'},
@@ -1056,7 +1110,7 @@ const LINKS=[
  {t:['واتساب','WhatsApp'],s:'+20 109 081 5216',h:'https://wa.me/201090815216',ic:'<path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-4.9-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.2.3 0 .5.2.4.8 1.3 1.6 2 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2Z"/>'},
  {t:['إنستجرام','Instagram'],s:'@by.yomnaayman',h:'https://www.instagram.com/by.yomnaayman',ic:'<path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2Zm6.1-8.1a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 4.6c-2.4 0-2.7 0-3.6.05-.9.04-1.5.18-2 .38a3.9 3.9 0 0 0-1.5 1 3.9 3.9 0 0 0-1 1.5c-.2.5-.34 1.1-.38 2C3.5 10.4 3.5 10.7 3.5 12s0 1.6.05 2.5c.04.9.18 1.5.38 2a3.9 3.9 0 0 0 1 1.5 3.9 3.9 0 0 0 1.5 1c.5.2 1.1.34 2 .38.9.05 1.2.05 3.6.05s2.7 0 3.6-.05c.9-.04 1.5-.18 2-.38a4.2 4.2 0 0 0 2.5-2.5c.2-.5.34-1.1.38-2 .05-.9.05-1.2.05-2.5s0-1.6-.05-2.5c-.04-.9-.18-1.5-.38-2a4.2 4.2 0 0 0-2.5-2.5c-.5-.2-1.1-.34-2-.38-.9-.05-1.2-.05-3.6-.05Zm0 1.6c2.3 0 2.6 0 3.5.05.8.04 1.2.17 1.5.29.4.15.7.33 1 .62.3.3.47.6.62 1 .12.3.25.7.29 1.5.05.9.05 1.2.05 3.5s0 2.6-.05 3.5c-.04.8-.17 1.2-.29 1.5-.15.4-.33.7-.62 1-.3.3-.6.47-1 .62-.3.12-.7.25-1.5.29-.9.05-1.2.05-3.5.05s-2.6 0-3.5-.05c-.8-.04-1.2-.17-1.5-.29a2.7 2.7 0 0 1-1-.62 2.7 2.7 0 0 1-.62-1c-.12-.3-.25-.7-.29-1.5C5.3 14.6 5.3 14.3 5.3 12s0-2.6.05-3.5c.04-.8.17-1.2.29-1.5.15-.4.33-.7.62-1 .3-.3.6-.47 1-.62.3-.12.7-.25 1.5-.29C9.4 6.2 9.7 6.2 12 6.2Z"/>'},
  {t:['تيك توك','TikTok'],s:'@yoyoayman068',h:'https://www.tiktok.com/@yoyoayman068',ic:'<path d="M16.6 5.8a4.4 4.4 0 0 1-1.1-2.8h-3v11.4a2.5 2.5 0 1 1-1.8-2.4V8.9a5.6 5.6 0 1 0 4.8 5.5V9.1a7.3 7.3 0 0 0 3.9 1.1V7.3a4.4 4.4 0 0 1-2.8-1.5Z"/>'},
- {t:['فيسبوك','Facebook'],s:'فويس أوفر · Yomna Ayman',h:'https://www.facebook.com/share/1NMu9SjXDB/',ic:'<path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.6c-.3-.04-1.3-.13-2.5-.13-2.5 0-4.2 1.5-4.2 4.3v2.1H7.6V13h2.7v8h3.2Z"/>'},
+ {t:['فيسبوك','Facebook'],s:'Voice-over · Yomna Ayman',sEn:'Voice-over · Yomna Ayman',sAr:'فويس أوفر · يُمنى أيمن',h:'https://www.facebook.com/share/1NMu9SjXDB/',ic:'<path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.6c-.3-.04-1.3-.13-2.5-.13-2.5 0-4.2 1.5-4.2 4.3v2.1H7.6V13h2.7v8h3.2Z"/>'},
  {t:['إيميل','Email'],s:'yomnaayman048@gmail.com',h:'mailto:yomnaayman048@gmail.com',ic:'<path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2v.4l8 5 8-5V8H4Z"/>'}
 ];
 const $=s=>document.querySelector(s);
@@ -1068,16 +1122,19 @@ const MW=['UGC','بيوتي','FASHION','لايف ستايل','PRODUCT','فويس
 // services
 $('#svcGrid').innerHTML=SVC.map(s=>`<article class="svc rv"><i><svg viewBox="0 0 24 24">${s.ic}</svg></i><h3 data-ar="${s.ar[0]}" data-en="${s.en[0]}">${s.ar[0]}</h3><p data-ar="${s.ar[1]}" data-en="${s.en[1]}">${s.ar[1]}</p></article>`).join('');
 
+const TAG_AR={'UGC · SKINCARE':'UGC · سكين كير','UGC · RETAIL':'UGC · تجزئة','FASHION':'فاشون','LIFESTYLE':'لايف ستايل','VOICE-OVER':'فويس أوفر'};
+
 // work
 $('#workGrid').innerHTML=WORK.map(w=>`<article class="card rv" data-cat="${w.cat}" data-id="${w.id}" tabindex="0">
-  <div class="shot"><img loading="lazy" decoding="async" src="assets/poster/${w.id}.jpg" alt="" width="720" height="1280">
+  <div class="shot"><img loading="lazy" decoding="async" src="assets/poster/${w.id}.jpg" alt="${w.en}" data-alt-en="${w.en}" data-alt-ar="${w.ar}" width="720" height="1280">
   <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div></div>
-  <div class="meta"><span class="tag">${w.tag}</span><p class="cap" data-ar="${w.ar}" data-en="${w.en}">${w.ar}</p></div>
+  <div class="meta"><span class="tag" data-ar="${TAG_AR[w.tag]||w.tag}" data-en="${w.tag}">${w.tag}</span><p class="cap" data-ar="${w.ar}" data-en="${w.en}">${w.ar}</p></div>
 </article>`).join('');
 
 // gallery
 const shapes=['tall','','','wide','','tall','','','','','',''];
-$('#gal').innerHTML=GAL.map((n,i)=>`<figure class="rv ${shapes[i]||''}"><img loading="eager" decoding="async" src="assets/p/${n}.jpg" alt="Yomna Ayman" data-full="assets/p/${n}.jpg"></figure>`).join('');
+const GALDIM={'09':[960,1200],'16':[960,1200],'03':[960,1200],'04':[960,1200],'05':[960,1200],'12':[960,1200],'10':[900,1200],'11':[1080,1080],'15':[738,923]};
+$('#gal').innerHTML=GAL.map((n,i)=>`<figure class="rv ${shapes[i]||''}" tabindex="0" role="button" aria-label="Open photo ${i+1}"><img loading="${i<2?'eager':'lazy'}" decoding="async" src="assets/p/${n}.jpg" width="${GALDIM[n][0]}" height="${GALDIM[n][1]}" alt="Yomna Ayman" data-alt-en="Yomna Ayman" data-alt-ar="يُمنى أيمن" data-full="assets/p/${n}.jpg"></figure>`).join('');
 
 // voice-over
 $('#audios').innerHTML=AUDIOS.map((a,i)=>`<div class="audio" data-src="${a.src}">
@@ -1087,28 +1144,31 @@ $('#audios').innerHTML=AUDIOS.map((a,i)=>`<div class="audio" data-src="${a.src}"
   <span class="t">${a.d}</span>
 </div>`).join('');
 const vCard=v=>`<article class="card" data-vo="${v.id}" tabindex="0">
-  <div class="shot"><img loading="lazy" decoding="async" src="assets/vo/${v.id}.jpg" alt="" width="480" height="853">
+  <div class="shot"><img loading="lazy" decoding="async" src="assets/vo/${v.id}.jpg" alt="${v.en}" data-alt-en="${v.en}" data-alt-ar="${v.ar}" width="480" height="853">
   <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div></div>
-  <div class="meta"><span class="tag">${v.tag}</span><p class="cap" data-ar="${v.ar}" data-en="${v.en}">${v.ar}</p></div>
+  <div class="meta"><span class="tag" data-ar="${TAG_AR[v.tag]||v.tag}" data-en="${v.tag}">${v.tag}</span><p class="cap" data-ar="${v.ar}" data-en="${v.en}">${v.ar}</p></div>
 </article>`;
 $('#voAds').innerHTML=VOV.filter(v=>v.g==='ad').map(vCard).join('');
 $('#voStories').innerHTML=VOV.filter(v=>v.g==='story').map(vCard).join('');
 
 // links
-$('#links').innerHTML=LINKS.map(l=>`<a class="lnk" href="${l.h}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24">${l.ic}</svg></span><span class="tx"><b data-ar="${l.t[0]}" data-en="${l.t[1]}">${l.t[0]}</b><small>${l.s}</small></span></a>`).join('');
+$('#links').innerHTML=LINKS.map(l=>`<a class="lnk" href="${l.h}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24">${l.ic}</svg></span><span class="tx"><b data-ar="${l.t[0]}" data-en="${l.t[1]}">${l.t[0]}</b><small data-ar="${l.sAr||l.s}" data-en="${l.sEn||l.s}">${l.sEn||l.s}</small></span></a>`).join('');
 
 // language
 function applyLang(l){
   LANG=l;
   document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-ar]').forEach(el=>{el.textContent=el.dataset[l]});
   document.querySelectorAll('[data-html-ar]').forEach(el=>{el.innerHTML=el.dataset[l==='ar'?'htmlAr':'htmlEn']});
+  document.querySelectorAll('[data-alt-ar]').forEach(el=>{el.alt=el.dataset[l==='ar'?'altAr':'altEn']});
   const lt=$('#langTxt'); if(lt)lt.textContent=l==='ar'?'EN':'ع';
+  try{localStorage.setItem('ya.lang',l)}catch(e){}
 }
 const lb=$('#langBtn'); if(lb)lb.onclick=()=>applyLang(LANG==='ar'?'en':'ar');
 
 // theme
-function applyTheme(t){THEME=t;document.documentElement.dataset.theme=t;const ti=$('#themeIco');if(ti)ti.textContent=t==='dark'?'☀':'☾';const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',t==='dark'?'#17120f':'#f7f1e8');}
+function applyTheme(t){THEME=t;document.documentElement.dataset.theme=t;try{localStorage.setItem('ya.theme',t)}catch(e){}const ti=$('#themeIco');if(ti)ti.textContent=t==='dark'?'☀':'☾';const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',t==='dark'?'#17120f':'#f7f1e8');}
 const tb=$('#themeBtn');
 function flipTheme(x,y){
   const next=THEME==='dark'?'light':'dark';
@@ -1130,12 +1190,13 @@ $('#filters').addEventListener('click',e=>{
   const b=e.target.closest('.fbtn'); if(!b)return;
   document.querySelectorAll('.fbtn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   const f=b.dataset.f;
-  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f));
+  document.querySelectorAll('#workGrid .card').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f));
 });
 
 // modal
 const modal=$('#modal'), mv=$('#mVideo'), mi=$('#mImg'), mc=$('#mCap');
-function openVideo(id,cap){mi.style.display='none';mv.style.display='block';const p=id.indexOf('/')>0?id:'assets/v/clip-'+id+'.mp4';mv.src=p.indexOf('assets/')===0?p:('assets/v/clip-'+id+'.mp4');if(id.indexOf('vo/')===0)mv.src='assets/'+id+'.mp4';mc.textContent=cap;modal.classList.add('on');mv.play().catch(()=>{});}
+function videoSrc(id){if(id.indexOf('vo/')===0)return 'assets/'+id+'.mp4';if(VOV.some(v=>v.id===id))return 'assets/vo/'+id+'.mp4';return 'assets/v/clip-'+id+'.mp4';}
+function openVideo(id,cap){mi.style.display='none';mv.style.display='block';mv.src=videoSrc(id);mc.textContent=cap;modal.classList.add('on');mv.play().catch(()=>{});}
 function openImg(src){mv.pause();mv.removeAttribute('src');mv.style.display='none';mi.style.display='block';mi.src=src;mc.textContent='';modal.classList.add('on');}
 function closeModal(){modal.classList.remove('on');mv.pause();mv.removeAttribute('src');try{mv.load()}catch(e){}mi.removeAttribute('src');mv.style.display='block';mi.style.display='none';}
 $('#mClose').onclick=closeModal;
@@ -1146,6 +1207,17 @@ $('#workGrid').addEventListener('click',e=>{
   const w=WORK.find(x=>x.id===c.dataset.id); openVideo(w.id, w[LANG]);
 });
 $('#gal').addEventListener('click',e=>{const f=e.target.closest('figure'); if(f)openImg(f.querySelector('img').dataset.full)});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const el=document.activeElement; if(!el)return;
+  if(el.classList.contains('card')){
+    e.preventDefault();
+    if(el.dataset.vo){const v=VOV.find(x=>x.id===el.dataset.vo); if(v)openVideo(v.id,v[LANG]);}
+    else {const w=WORK.find(x=>x.id===el.dataset.id); if(w)openVideo(w.id,w[LANG]);}
+  } else if(el.tagName==='FIGURE'){
+    e.preventDefault(); const im=el.querySelector('img'); if(im)openImg(im.dataset.full);
+  }
+});
 
 // pause animated layers when off-screen or when the tab is hidden
 document.addEventListener('visibilitychange',()=>{
@@ -1188,8 +1260,9 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     requestAnimationFrame(()=>{gq=false;glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
   },{passive:true});
 }
-applyTheme('dark');
-applyLang('en');
+(function(){var t='dark',l='en';try{l=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';}catch(e){}
+ try{t=localStorage.getItem('ya.theme')||'dark';l=localStorage.getItem('ya.lang')||l;}catch(e){}
+ applyTheme(t);applyLang(l);})();
 const voAudio=new Audio();voAudio.preload='none';let curAudio=null;
 document.getElementById('audios').addEventListener('click',e=>{
   const box=e.target.closest('.audio'); if(!box)return;
@@ -1350,6 +1423,95 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   if(document.fonts && document.fonts.ready){document.fonts.ready.then(function(){fit();setTimeout(fit,400);});}
   var lb=document.getElementById('langBtn');
   if(lb) lb.addEventListener('click',function(){setTimeout(fit,60);setTimeout(fit,500);});
+})();
+
+/* ================= v5 — a viewer to actually go through the work ================= */
+(function(){
+  var modal=document.querySelector('#modal'); if(!modal) return;
+  var inner=modal.querySelector('.inner'), mv=document.querySelector('#mVideo'),
+      mi=document.querySelector('#mImg'), mc=document.querySelector('#mCap');
+  if(!inner||!mv) return;
+  var list=[], idx=0, kind='video';
+
+  var nav=document.createElement('div'); nav.className='vnav-wrap';
+  nav.innerHTML='<button class="vnav vprev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.6 8.2 12l6.4 6.4"/></svg></button>'+
+                '<button class="vnav vnext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.6 15.8 12l-6.4 6.4"/></svg></button>';
+  modal.appendChild(nav);
+  var foot=document.createElement('div'); foot.className='vfoot';
+  foot.innerHTML='<span class="vcount" aria-live="polite"></span><span class="vdots" aria-hidden="true"></span>';
+  inner.appendChild(foot);
+  var count=foot.querySelector('.vcount'), dots=foot.querySelector('.vdots');
+
+  function paint(){
+    var n=list.length;
+    nav.classList.toggle('one', n<2);
+    count.textContent = n>1 ? ((idx+1)+' / '+n) : '';
+    dots.innerHTML = n>1 ? list.map(function(_,j){return '<i class="'+(j===idx?'on':'')+'"></i>'}).join('') : '';
+  }
+  function set(items,i,k){ list=items; idx=i; kind=k; paint(); }
+  function show(i){
+    if(!list.length) return;
+    idx=(i+list.length)%list.length;
+    if(kind==='video'){ var w=list[idx]; openVideo(w.id, w[LANG]); }
+    else { openImg(list[idx]); }
+    paint();
+  }
+  function next(){ show(idx+1); }
+  function prev(){ show(idx-1); }
+
+  /* which set the reader came from, so the arrows stay inside what they were looking at */
+  document.addEventListener('click', function(e){
+    var t=e.target, closest=t&&t.closest?t.closest.bind(t):null; if(!closest) return;
+    var c=closest('#workGrid .card');
+    if(c){
+      var vis=[].slice.call(document.querySelectorAll('#workGrid .card:not(.hide)'));
+      var ws=vis.map(function(el){return WORK.filter(function(x){return x.id===el.dataset.id})[0]}).filter(Boolean);
+      var i=vis.indexOf(c); set(ws, i<0?0:i, 'video'); return;
+    }
+    var f=closest('#gal figure');
+    if(f){
+      var figs=[].slice.call(document.querySelectorAll('#gal figure'));
+      set(figs.map(function(el){var im=el.querySelector('img');return im?im.dataset.full:''}).filter(Boolean), figs.indexOf(f), 'img'); return;
+    }
+    var vc=closest('.vo-vids .card');
+    if(vc){
+      var box=vc.closest('.vo-vids');
+      var cards=[].slice.call(box.querySelectorAll('.card'));
+      var vs=cards.map(function(el){return VOV.filter(function(x){return x.id===el.dataset.vo})[0]}).filter(Boolean);
+      set(vs, cards.indexOf(vc), 'video'); return;
+    }
+  }, true);
+
+  nav.querySelector('.vprev').addEventListener('click', function(e){e.stopPropagation();prev();});
+  nav.querySelector('.vnext').addEventListener('click', function(e){e.stopPropagation();next();});
+
+  document.addEventListener('keydown', function(e){
+    if(!modal.classList.contains('on')) return;
+    if(e.key==='ArrowRight'){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();prev();}
+  });
+  mv.addEventListener('ended', function(){ if(modal.classList.contains('on')&&list.length>1) next(); });
+
+  var sx=0,sy=0;
+  modal.addEventListener('touchstart', function(e){var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+  modal.addEventListener('touchend', function(e){
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.35){ if(dx<0) next(); else prev(); }
+  },{passive:true});
+
+  /* the page behind the viewer holds still, and focus comes back where it was */
+  var lastFocus=null;
+  new MutationObserver(function(){
+    var on=modal.classList.contains('on');
+    document.documentElement.classList.toggle('modal-open', on);
+    if(on){
+      if(!lastFocus) lastFocus=document.activeElement;
+      var cl=document.querySelector('#mClose'); if(cl&&cl.focus) cl.focus({preventScroll:true});
+    } else if(lastFocus&&lastFocus.focus){
+      try{lastFocus.focus({preventScroll:true})}catch(e){}
+      lastFocus=null;
+    }
+  }).observe(modal,{attributes:true,attributeFilter:['class']});
 })();
 
 </script>

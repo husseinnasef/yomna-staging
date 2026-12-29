@@ -1804,6 +1804,8 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   setTimeout(sweep,1200); setTimeout(sweep,3000); setTimeout(sweep,7000);
   addEventListener('load',sweep);
   /* the observer can miss an element during a fast flick, so sweep as the page scrolls too */
+  /* a slow sweep for the first half minute: an element on screen can never stay hidden */
+  var ticks=0, iv=setInterval(function(){ sweep(); if(++ticks>44) clearInterval(iv); },700);
   var st=0;
   addEventListener('scroll',function(){ var now=Date.now(); if(now-st>180){ st=now; requestAnimationFrame(sweep); } },{passive:true});
   /* if anything at all throws later, nothing may be left hidden */

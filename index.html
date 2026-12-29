@@ -375,6 +375,16 @@ html[lang="ar"] .t-third{left:6%;top:23%;font-size:clamp(1.4rem,6.4vw,2.4rem);le
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 .op-foot .op-kicker{display:flex;align-items:center;gap:10px}
 .op-foot .op-kicker::before{content:"";width:46px;height:1px;background:var(--red);display:block;flex:none}
+@media(min-width:900px){
+  .t-yomna{font-size:clamp(5rem,12vw,10.5rem);top:3%;left:3%}
+  .t-ayman{font-size:clamp(3.6rem,9vw,8rem);top:19%;left:5%}
+  .t-third{font-size:clamp(3.6rem,9vw,8rem);top:33%;left:-2%}
+  .op-tick{left:20px;top:56%}
+  .op-badge{top:41%;right:6%}
+  html[lang="ar"] .t-yomna{font-size:clamp(3rem,6vw,5rem);top:8%}
+  html[lang="ar"] .t-ayman{font-size:clamp(2.4rem,5vw,4.2rem);top:15%}
+  html[lang="ar"] .t-third{font-size:clamp(2rem,4vw,3.4rem);top:21%}
+}
 @media(prefers-reduced-motion:reduce){.op-type .w>i{transform:none}.op-badge .ring{animation:none}}
 
 .op-cut{position:absolute;z-index:3;max-width:none;max-height:none;object-fit:contain;object-position:bottom;

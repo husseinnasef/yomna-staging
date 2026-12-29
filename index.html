@@ -615,7 +615,6 @@ html[lang="en"] .op-kicker{font-family:var(--f-en);font-weight:700;letter-spacin
   --f-ar-h:"Baloo Bhaijaan 2","Marhey",sans-serif;
   --f-ar-c:"Aref Ruqaa","Amiri",serif;
   --f-en:"Manrope",system-ui,sans-serif;
-  --f-en-d:"Syne","Manrope",system-ui,sans-serif;
   --f-en-alt:"Instrument Serif",Georgia,serif;
   --f-en-h:"Anton","Syne",sans-serif;
   --f-d:var(--f-ar-d);--f-b:var(--f-ar);
@@ -623,9 +622,6 @@ html[lang="en"] .op-kicker{font-family:var(--f-en);font-weight:700;letter-spacin
 html[lang="en"]{--f-d:var(--f-en-d);--f-b:var(--f-en)}
 
 /* hero name — the loudest type on the page */
-html[lang="ar"] .op-type{font-family:var(--f-ar-h);font-weight:800;letter-spacing:0}
-html[lang="ar"] .op-type .w>i{font-weight:800;letter-spacing:0}
-html[lang="en"] .op-type{font-family:var(--f-en-h);font-weight:400;letter-spacing:.005em;font-synthesis:none}
 
 /* Arabic display: Marhey is bouncy and tall — give every line air so nothing clips */
 html[lang="ar"] .shead h2{font-family:var(--f-ar-d);font-weight:700;line-height:1.52;letter-spacing:0}
@@ -793,20 +789,8 @@ html[lang="ar"] .shead h2{font-size:clamp(2.05rem,6.4vw,3.15rem)}
 
 /* the hero words: sized to the frame, never over her face */
 @media(max-width:899px){
-  html[lang="en"] .op-type .t-yomna{font-size:clamp(2.6rem,18.6vw,4.6rem)!important}
-  html[lang="en"] .op-type .t-ayman{font-size:clamp(2.2rem,17vw,4.2rem)!important}
-  html[lang="en"] .op-type .t-third{font-size:clamp(2rem,14vw,3.6rem)!important}
-  html[lang="ar"] .op-type .t-yomna{font-size:clamp(2.6rem,19.6vw,4.8rem)!important}
-  html[lang="ar"] .op-type .t-ayman{font-size:clamp(2.3rem,18.4vw,4.6rem)!important}
-  html[lang="ar"] .op-type .t-third{font-size:clamp(1.8rem,14vw,3.6rem)!important}
 }
 @media(min-width:900px){
-  html[lang="en"] .op-type .t-yomna{font-size:clamp(5rem,15.5vw,14rem)}
-  html[lang="en"] .op-type .t-ayman{font-size:clamp(3.8rem,12vw,10.5rem)}
-  html[lang="en"] .op-type .t-third{font-size:clamp(3rem,10vw,8.6rem)}
-  html[lang="ar"] .op-type .t-yomna{font-size:clamp(3.2rem,9.4vw,8.4rem)}
-  html[lang="ar"] .op-type .t-ayman{font-size:clamp(2.6rem,8.4vw,7.4rem)}
-  html[lang="ar"] .op-type .t-third{font-size:clamp(2.1rem,6.2vw,5.4rem)}
 }
 
 /* the wordmark appears only once the page has moved past the hero */
@@ -934,7 +918,6 @@ html[lang="ar"] li,html[lang="ar"] .lnk small,html[lang="ar"] .mcap{line-height:
 html[lang="ar"] .quote{line-height:1.9}
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .shead h2,
 html[lang="ar"] .vo-gh,html[lang="ar"] .cbox h2{line-height:1.3;padding-block:.12em}
-html[lang="ar"] .op-type .w{line-height:1.32}
 html[lang="ar"] .op-name2{line-height:1.4}
 /* a little more air between Arabic blocks, which read tighter than Latin */
 html[lang="ar"] .shead{margin-bottom:clamp(30px,4.6vw,50px)}
@@ -977,54 +960,48 @@ html[data-theme="light"] #themeBtn .i-sun{display:block}
 /* ================= v9 — the Arabic hero in a face that matches Anton ================= */
 /* Cairo 900: same weight and tight counters as the English display face, and its hamza
    sits clear of the alef and the yaa instead of merging into them */
-html[lang="ar"] .op-type{font-family:"Tajawal","Marhey",sans-serif}
-html[lang="ar"] .op-type .w>i{font-weight:800;letter-spacing:0}
-html[lang="ar"] .op-type .w{line-height:1.36}
 /* the floating button uses the hero's green, with a light icon on it */
 .wa-fab{background:var(--moss);color:#f6f2e9}
 .wa-fab:hover,.wa-fab:focus-visible{background:color-mix(in srgb,var(--moss) 88%,#000)}
 
 /* ================= v10 — the English hero face restored, Arabic matched to it ================= */
 /* the English hero goes back to the face it had before the type overhaul: Fraunces */
-html[lang="en"] .op-type{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-weight:400}
 /* UGC is Latin: it keeps the English face on both languages */
-.t-third{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-weight:400}
+.t-third{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-weight:900}
 /* Arabic: the same scale, the same positions, the same tightness as the English lines */
-html[lang="ar"] .op-type{font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;font-weight:800}
-html[lang="ar"] .op-type .w{line-height:.95}
-html[lang="ar"] .op-type .w>i{font-weight:800;letter-spacing:0}
-html[lang="ar"] .t-yomna{font-size:clamp(2.6rem,18.8vw,6rem);left:3.5%;top:4.5%;font-weight:800;letter-spacing:0}
-html[lang="ar"] .t-ayman{font-size:clamp(2.2rem,17vw,5.2rem);left:3.5%;top:15.5%;font-weight:800;letter-spacing:0}
-html[lang="ar"] .t-third{font-size:clamp(2rem,14vw,3.6rem);left:3.5%;top:27.5%;letter-spacing:-.01em}
-@media(min-width:900px){
-  html[lang="ar"] .t-yomna{font-size:clamp(5rem,13.5vw,13rem);top:8.5%;left:3%}
-  html[lang="ar"] .t-ayman{font-size:clamp(3.6rem,10.5vw,10rem);top:26%;left:5%}
-  html[lang="ar"] .t-third{font-size:clamp(3rem,9.5vw,9rem);top:41.5%;left:3%}
 }
 
 /* v11 — Arabic lines take the English scale and positions exactly */
-html[lang="ar"] .t-third,html[lang="ar"] .t-third>i{font-weight:400}
 @media(max-width:899px){
-  html[lang="ar"] .op-type .t-yomna{font-size:clamp(2.6rem,18.6vw,4.6rem)!important;left:3.5%;top:4.5%}
-  html[lang="ar"] .op-type .t-ayman{font-size:clamp(2.2rem,17vw,4.2rem)!important;left:3.5%;top:15.5%}
-  html[lang="ar"] .op-type .t-third{font-size:clamp(2rem,14vw,3.6rem)!important;left:3.5%;top:27.5%}
-}
-@media(min-width:900px){
-  html[lang="ar"] .op-type .t-yomna{font-size:clamp(5rem,15.5vw,14rem);left:3%;top:8.5%}
-  html[lang="ar"] .op-type .t-ayman{font-size:clamp(3.8rem,12vw,10.5rem);left:5%;top:26%}
-  html[lang="ar"] .op-type .t-third{font-size:clamp(3rem,10vw,8.6rem);left:3%;top:41.5%}
 }
 
-html[lang="ar"] .op-type .t-third,html[lang="ar"] .op-type .t-third>i{font-weight:400;letter-spacing:-.01em}
 
 /* v12 — the Arabic lines drop a little so the hamza clears the line above */
 @media(max-width:899px){
-  html[lang="ar"] .op-type .t-ayman{top:18.5%}
-  html[lang="ar"] .op-type .t-third{top:30.5%}
 }
+
+/* ================= v13 — the Arabic hero in a face that reads as the same typeface as Fraunces ================= */
+/* Aref Ruqaa is a high-contrast Arabic serif: same thick/thin contrast and display weight as the English
+   face, and its hamza sits on the alef as its own mark with air around it at hero size */
+html[lang="ar"] .op-type{font-family:"Rakkas","Marhey",sans-serif;font-weight:400}
+html[lang="ar"] .op-type .w>i{font-weight:400;letter-spacing:0}
+html[lang="ar"] .op-type .w{line-height:1}
+/* the same scale and the same left edge as the English lines */
+html[lang="ar"] .t-yomna{left:3.5%;font-size:clamp(2.5rem,17.4vw,4.4rem);font-weight:700;letter-spacing:0}
+html[lang="ar"] .t-ayman{left:3.5%;top:17%;font-size:clamp(2.1rem,15.6vw,4rem);font-weight:700;letter-spacing:0}
+html[lang="ar"] .t-third{left:3.5%;top:30%;font-size:clamp(1.75rem,12.8vw,3.2rem);font-weight:400;letter-spacing:-.01em}
 @media(min-width:900px){
-  html[lang="ar"] .op-type .t-ayman{top:29.5%}
-  html[lang="ar"] .op-type .t-third{top:45%}
+  html[lang="ar"] .t-yomna{left:3%;font-size:clamp(5rem,13.5vw,13rem)}
+  html[lang="ar"] .t-ayman{left:3%;top:30%;font-size:clamp(3.6rem,10.5vw,10rem)}
+  html[lang="ar"] .t-third{left:3%;top:48%;font-size:clamp(3rem,9.5vw,9rem)}
+}
+
+/* v14 — the Arabic lines take the English sizes on phones too, and UGC keeps the English weight */
+html[lang="ar"] .op-type .t-third,html[lang="ar"] .op-type .t-third>i{font-weight:900}
+@media(max-width:899px){
+  html[lang="ar"] .op-type .t-yomna{font-size:clamp(2.5rem,17.4vw,4.4rem)!important;left:3.5%}
+  html[lang="ar"] .op-type .t-ayman{font-size:clamp(2.1rem,15.6vw,4rem)!important;left:3.5%;top:17%}
+  html[lang="ar"] .op-type .t-third{font-size:clamp(1.75rem,12.8vw,3.2rem)!important;left:3.5%;top:30%}
 }
 
 </style>

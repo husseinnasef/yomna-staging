@@ -974,6 +974,16 @@ html[data-theme="light"] #themeBtn .i-sun{display:block}
 }
 @media (prefers-reduced-motion:reduce){.wa-fab{transition:none}}
 
+/* ================= v9 — the Arabic hero in a face that matches Anton ================= */
+/* Cairo 900: same weight and tight counters as the English display face, and its hamza
+   sits clear of the alef and the yaa instead of merging into them */
+html[lang="ar"] .op-type{font-family:"Tajawal","Marhey",sans-serif}
+html[lang="ar"] .op-type .w>i{font-weight:800;letter-spacing:0}
+html[lang="ar"] .op-type .w{line-height:1.36}
+/* the floating button uses the hero's green, with a light icon on it */
+.wa-fab{background:var(--moss);color:#f6f2e9}
+.wa-fab:hover,.wa-fab:focus-visible{background:color-mix(in srgb,var(--moss) 88%,#000)}
+
 </style>
 </head>
 <body>

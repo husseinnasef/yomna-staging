@@ -674,7 +674,6 @@ html[lang="ar"] .shead h2{font-size:clamp(2.05rem,6.4vw,3.15rem)}
 
 /* header: slides away on the way down, comes back on the way up */
 .top{transition:transform .5s cubic-bezier(.16,1,.3,1),background .35s,border-color .35s}
-body.hdr-hidden .top{transform:translateY(-104%)}
 .top nav a.on{color:var(--fg)}
 .top nav a.on::after{transform:scaleX(1)}
 
@@ -809,6 +808,13 @@ body.hdr-hidden .top{transform:translateY(-104%)}
   html[lang="ar"] .op-type .t-ayman{font-size:clamp(2.6rem,8.4vw,7.4rem)}
   html[lang="ar"] .op-type .t-third{font-size:clamp(2.1rem,6.2vw,5.4rem)}
 }
+
+/* the wordmark appears only once the page has moved past the hero */
+.top .brand{opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;
+  transition:opacity .5s ease,transform .5s cubic-bezier(.19,1,.22,1),visibility 0s linear .5s}
+body.scrolled .top .brand{opacity:1;visibility:visible;transform:none;pointer-events:auto;
+  transition:opacity .5s ease,transform .5s cubic-bezier(.19,1,.22,1),visibility 0s}
+@media(prefers-reduced-motion:reduce){.top .brand,body.scrolled .top .brand{transition:none!important}}
 
 </style>
 </head>
@@ -1193,18 +1199,16 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
     brand.appendChild(dot);
   }
 
-  /* header: away on the way down, back on the way up */
-  var hdr=document.querySelector('.top'), lastY=window.scrollY, hdrHidden=false;
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY;
-    if(Math.abs(y-lastY)<10) return;
-    var goingDown = y>lastY;
-    if(hdr && !RM){
-      if(goingDown && y>innerHeight*0.85 && !hdrHidden){hdrHidden=true;body.classList.add('hdr-hidden');}
-      else if(!goingDown && hdrHidden){hdrHidden=false;body.classList.remove('hdr-hidden');}
-    }
-    lastY=y;
-  },{passive:true});
+  /* the wordmark belongs to the scrolled page, not to the top of it */
+  var heroEl=document.querySelector('.opening'), brandShown=false;
+  function brandToggle(){
+    var thr=heroEl?heroEl.offsetHeight-90:innerHeight*0.8;
+    var on=window.scrollY>Math.max(140,thr);
+    if(on!==brandShown){brandShown=on;body.classList.toggle('scrolled',on);}
+  }
+  window.addEventListener('scroll',brandToggle,{passive:true});
+  addEventListener('resize',brandToggle,{passive:true});
+  brandToggle();
 
   /* which section the reader is in */
   var navLinks=[].slice.call(document.querySelectorAll('.top nav a'));

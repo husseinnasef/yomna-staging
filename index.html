@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;900&family=Rakkas&family=Aref+Ruqaa:wght@400;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&family=Marhey:wght@300..700&family=Aref+Ruqaa:wght@400;700&family=Anton&family=Syne:wght@400..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300..700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#17120f; --ink-2:#211a16; --cream:#f3ece2; --cream-2:#e6dccd;
@@ -603,6 +603,213 @@ html[lang="en"] .card .cap{font-family:var(--f-en);font-weight:500}
 html[lang="ar"] .top nav a{font-family:var(--f-ar);font-weight:700;letter-spacing:0}
 html[lang="en"] .op-kicker{font-family:var(--f-en);font-weight:700;letter-spacing:.26em}
 
+
+/* ==========================================================================
+   v3 — type overhaul + motion layer
+   ========================================================================== */
+
+/* ---------- 1. the type stack ---------- */
+:root{
+  --f-ar:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-ar-d:"Marhey","Tajawal",system-ui,sans-serif;
+  --f-ar-h:"Baloo Bhaijaan 2","Marhey",sans-serif;
+  --f-ar-c:"Aref Ruqaa","Amiri",serif;
+  --f-en:"Manrope",system-ui,sans-serif;
+  --f-en-d:"Syne","Manrope",system-ui,sans-serif;
+  --f-en-alt:"Instrument Serif",Georgia,serif;
+  --f-en-h:"Anton","Syne",sans-serif;
+  --f-d:var(--f-ar-d);--f-b:var(--f-ar);
+}
+html[lang="en"]{--f-d:var(--f-en-d);--f-b:var(--f-en)}
+
+/* hero name — the loudest type on the page */
+html[lang="ar"] .op-type{font-family:var(--f-ar-h);font-weight:800;letter-spacing:0}
+html[lang="ar"] .op-type .w>i{font-weight:800;letter-spacing:0}
+html[lang="en"] .op-type{font-family:var(--f-en-h);font-weight:400;letter-spacing:.005em;font-synthesis:none}
+
+/* Arabic display: Marhey is bouncy and tall — give every line air so nothing clips */
+html[lang="ar"] .shead h2{font-family:var(--f-ar-d);font-weight:700;line-height:1.52;letter-spacing:0}
+html[lang="ar"] .cbox h2{font-family:var(--f-ar-d);font-weight:700;line-height:1.45;letter-spacing:0}
+html[lang="ar"] .svc h3{font-family:var(--f-ar-d);font-weight:700;font-size:1.22rem;line-height:1.65;letter-spacing:0}
+html[lang="ar"] .brand{font-family:var(--f-ar-d);font-weight:700;font-size:1.12rem}
+html[lang="ar"] .vo-gh{font-family:var(--f-ar-d);font-weight:700}
+html[lang="ar"] .vo-gh em{font-family:var(--f-ar);font-weight:500}
+html[lang="ar"] .op-kicker{font-family:var(--f-ar);font-weight:700;letter-spacing:0;font-size:.72rem}
+html[lang="ar"] .top nav a{font-family:var(--f-ar-d);font-weight:700;font-size:.95rem}
+html[lang="ar"] .chip{font-family:var(--f-ar-d);font-weight:500}
+html[lang="ar"] .fbtn{font-family:var(--f-ar-d);font-weight:600}
+html[lang="ar"] .lnk b{font-family:var(--f-ar-d);font-weight:700}
+html[lang="ar"] .card .tag,html[lang="ar"] .tag{font-family:var(--f-ar);font-weight:700}
+
+/* English display: Syne — fashion-forward, geometric, loud */
+html[lang="en"] .shead h2{font-family:var(--f-en-d);font-weight:800;letter-spacing:-.03em;line-height:1.03}
+html[lang="en"] .cbox h2{font-family:var(--f-en-d);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+html[lang="en"] .svc h3{font-family:var(--f-en-d);font-weight:700;font-size:1.18rem;letter-spacing:-.012em}
+html[lang="en"] .brand{font-family:var(--f-en-d);font-weight:700;letter-spacing:-.015em;font-size:1.06rem}
+html[lang="en"] .vo-gh{font-family:var(--f-en-d);font-weight:700;letter-spacing:-.01em}
+html[lang="en"] .vo-gh em{font-family:var(--f-en);font-weight:600}
+html[lang="en"] .op-kicker{font-family:var(--f-en);font-weight:700;letter-spacing:.28em}
+html[lang="en"] .top nav a{font-family:var(--f-en-d);font-weight:600;letter-spacing:0}
+html[lang="en"] .fbtn{font-family:var(--f-en-d);font-weight:600;letter-spacing:.02em}
+html[lang="en"] .lnk b{font-family:var(--f-en-d);font-weight:700}
+html[lang="en"] .chip{font-family:var(--f-en);font-weight:600}
+html[lang="en"] .tag{font-family:var(--f-en);font-weight:700}
+
+/* the quote carries the editorial voice: serif italic in English, Ruqaa in Arabic */
+html[lang="en"] .quote{font-family:var(--f-en-alt);font-style:italic;font-weight:400;
+  font-size:clamp(1.35rem,3.7vw,1.95rem);line-height:1.42;letter-spacing:0}
+html[lang="ar"] .quote{font-family:var(--f-ar-c);font-weight:400;line-height:1.95}
+
+/* monogram + marquee take the display face */
+.op-badge .mono{font-family:var(--f-en-d);font-weight:800;letter-spacing:-.02em}
+.marq span{font-weight:700}
+html[lang="ar"] .marq span{font-family:var(--f-ar-d);font-weight:700;letter-spacing:0}
+
+/* hierarchy: give headings real size contrast against the body */
+.shead h2{font-size:clamp(2rem,6.4vw,3.2rem)}
+html[lang="ar"] .shead h2{font-size:clamp(2.05rem,6.4vw,3.15rem)}
+.op-name2{letter-spacing:-.01em}
+
+/* ---------- 2. motion layer ---------- */
+
+/* header: slides away on the way down, comes back on the way up */
+.top{transition:transform .5s cubic-bezier(.16,1,.3,1),background .35s,border-color .35s}
+body.hdr-hidden .top{transform:translateY(-104%)}
+.top nav a.on{color:var(--fg)}
+.top nav a.on::after{transform:scaleX(1)}
+
+/* hero: slow push-in on the photograph, the cut-out floats, the copy arrives in order */
+@media(prefers-reduced-motion:no-preference){
+  .op-photo{animation:ken 26s ease-in-out infinite alternate}
+  @keyframes ken{from{transform:scale(1.015)}to{transform:scale(1.095)}}
+  .op-cut{translate:0 0;animation:cutFloat 7.5s ease-in-out infinite}
+  @keyframes cutFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+  .op-foot>*{opacity:0;transform:translateY(16px);animation:footIn .95s cubic-bezier(.19,1,.22,1) forwards}
+  .op-foot>*:nth-child(1){animation-delay:.42s}
+  .op-foot>*:nth-child(2){animation-delay:.54s}
+  .op-foot>*:nth-child(3){animation-delay:.66s}
+  .op-foot>*:nth-child(4){animation-delay:.78s}
+  .op-foot>*:nth-child(5){animation-delay:.9s}
+  @keyframes footIn{to{opacity:1;transform:none}}
+}
+
+/* a small gold-rose diamond marks each section heading and turns in as it arrives */
+.shead h2{position:relative}
+.shead h2::before{content:"";display:inline-block;width:.34em;height:.34em;margin-inline-end:.34em;
+  background:linear-gradient(135deg,var(--gold),var(--rose));border-radius:1px;
+  transform:rotate(45deg) scale(0);transform-origin:center;
+  transition:transform .85s cubic-bezier(.19,1,.22,1) .12s;vertical-align:.12em}
+.shead.in h2::before{transform:rotate(45deg) scale(1)}
+
+/* cards: a light sweep across the poster, a real tilt under the pointer, a press on touch */
+.card .play span{position:relative}
+@media(prefers-reduced-motion:no-preference){
+  .card .play span::after{content:"";position:absolute;inset:-6px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.42);animation:pulseRing 2.9s ease-out infinite}
+  @keyframes pulseRing{0%{transform:scale(.82);opacity:.65}72%,100%{transform:scale(1.4);opacity:0}}
+}
+@media(hover:hover){
+  .card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.16) 50%,transparent 66%);
+    opacity:0;transform:translateX(-65%)}
+  .card:hover::after{opacity:1;transform:translateX(65%);
+    transition:opacity .35s ease,transform 1s cubic-bezier(.19,1,.22,1)}
+  .gal figure{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .gal figure:hover{transform:translateY(-5px)}
+}
+.card:active{transform:scale(.985)}
+
+/* filter pills pop when chosen */
+.fbtn{transition:color .3s,background .3s,border-color .3s,transform .3s}
+.fbtn:active{transform:scale(.94)}
+.fbtn[aria-pressed="true"]{animation:pillPop .45s cubic-bezier(.19,1,.22,1)}
+@keyframes pillPop{from{transform:scale(.93)}to{transform:scale(1)}}
+
+/* contact rows lean toward the pointer, the icon turns */
+.lnk{transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .4s,background .4s}
+.lnk .ic{transition:transform .5s cubic-bezier(.19,1,.22,1)}
+@media(hover:hover){
+  .lnk:hover{transform:translateX(6px)}
+  html[dir="rtl"] .lnk:hover{transform:translateX(-6px)}
+  .lnk:hover .ic{transform:rotate(-9deg) scale(1.07)}
+}
+
+/* the primary button catches a light */
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(108deg,transparent 32%,rgba(255,255,255,.34) 48%,transparent 64%);
+  transform:translateX(-130%)}
+@media(hover:hover){.btn.primary:hover::after{animation:shimmer 1.05s ease}}
+@keyframes shimmer{to{transform:translateX(130%)}}
+
+/* the player opens instead of appearing */
+.modal .inner{transform:translateY(16px) scale(.965);opacity:0;
+  transition:transform .5s cubic-bezier(.19,1,.22,1),opacity .32s ease}
+.modal.on .inner{transform:none;opacity:1}
+
+/* the marquee leans with the scroll */
+.marq{transform:skewY(var(--sk,0deg));transform-origin:center;will-change:transform}
+
+@media(prefers-reduced-motion:reduce){
+  .op-photo,.op-cut,.op-foot>*{animation:none!important;opacity:1!important;transform:none!important;translate:none!important}
+  .shead h2::before{transform:rotate(45deg) scale(1)!important;transition:none!important}
+  .card .play span::after{display:none}
+  .card::after{display:none}
+  .marq{transform:none!important}
+  .modal .inner{opacity:1;transform:none}
+}
+
+/* ---------- 3. staggered row reveals ---------- */
+.brand .live{width:6px;height:6px;border-radius:50%;background:var(--rose);flex:none;
+  box-shadow:0 0 0 0 rgba(185,140,140,.55);animation:liveDot 2.8s ease-out infinite}
+@keyframes liveDot{0%{box-shadow:0 0 0 0 rgba(185,140,140,.55)}70%,100%{box-shadow:0 0 0 7px rgba(185,140,140,0)}}
+.op-foot .op-kicker::before{animation:kLine 3.6s ease-in-out infinite}
+@keyframes kLine{0%,100%{width:46px;opacity:1}50%{width:72px;opacity:.75}}
+
+@media(prefers-reduced-motion:no-preference){
+  @keyframes rowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rv.in .chip{animation:rowIn .68s cubic-bezier(.19,1,.22,1) both}
+  .rv.in .chip:nth-child(2){animation-delay:.05s}
+  .rv.in .chip:nth-child(3){animation-delay:.1s}
+  .rv.in .chip:nth-child(4){animation-delay:.15s}
+  .rv.in .chip:nth-child(5){animation-delay:.2s}
+  .rv.in .chip:nth-child(6){animation-delay:.25s}
+  .cbox.in .lnk{animation:rowIn .72s cubic-bezier(.19,1,.22,1) both}
+  .cbox.in .lnk:nth-child(2){animation-delay:.07s}
+  .cbox.in .lnk:nth-child(3){animation-delay:.14s}
+  .cbox.in .lnk:nth-child(4){animation-delay:.21s}
+  .cbox.in .lnk:nth-child(5){animation-delay:.28s}
+  .shead.in ~ .filters .fbtn{animation:rowIn .6s cubic-bezier(.19,1,.22,1) both}
+  .shead.in ~ .filters .fbtn:nth-child(2){animation-delay:.06s}
+  .shead.in ~ .filters .fbtn:nth-child(3){animation-delay:.12s}
+  .shead.in ~ .filters .fbtn:nth-child(4){animation-delay:.18s}
+  .shead.in ~ .audios .audio{animation:rowIn .7s cubic-bezier(.19,1,.22,1) both}
+  .shead.in ~ .audios .audio:nth-child(2){animation-delay:.08s}
+  .shead.in ~ .audios .audio:nth-child(3){animation-delay:.16s}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand .live{animation:none}
+  .op-foot .op-kicker::before{animation:none}
+}
+
+/* the hero words: sized to the frame, never over her face */
+@media(max-width:899px){
+  html[lang="en"] .op-type .t-yomna{font-size:clamp(2.6rem,18.6vw,4.6rem)!important}
+  html[lang="en"] .op-type .t-ayman{font-size:clamp(2.2rem,17vw,4.2rem)!important}
+  html[lang="en"] .op-type .t-third{font-size:clamp(2rem,14vw,3.6rem)!important}
+  html[lang="ar"] .op-type .t-yomna{font-size:clamp(2.6rem,19.6vw,4.8rem)!important}
+  html[lang="ar"] .op-type .t-ayman{font-size:clamp(2.3rem,18.4vw,4.6rem)!important}
+  html[lang="ar"] .op-type .t-third{font-size:clamp(1.8rem,14vw,3.6rem)!important}
+}
+@media(min-width:900px){
+  html[lang="en"] .op-type .t-yomna{font-size:clamp(5rem,15.5vw,14rem)}
+  html[lang="en"] .op-type .t-ayman{font-size:clamp(3.8rem,12vw,10.5rem)}
+  html[lang="en"] .op-type .t-third{font-size:clamp(3rem,10vw,8.6rem)}
+  html[lang="ar"] .op-type .t-yomna{font-size:clamp(3.2rem,9.4vw,8.4rem)}
+  html[lang="ar"] .op-type .t-ayman{font-size:clamp(2.6rem,8.4vw,7.4rem)}
+  html[lang="ar"] .op-type .t-third{font-size:clamp(2.1rem,6.2vw,5.4rem)}
+}
+
 </style>
 </head>
 <body>
@@ -972,6 +1179,116 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   addEventListener('scroll',()=>{if(!run){run=true;requestAnimationFrame(px);}},{passive:true});
   px();
 })();
+
+/* ================= v3 — motion ================= */
+(function(){
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var body = document.body;
+
+  /* a live dot in the brand, so the header is never completely still */
+  var brand=document.querySelector('.brand');
+  if(brand && !brand.querySelector('.live')){
+    var dot=document.createElement('i'); dot.className='live'; dot.setAttribute('aria-hidden','true');
+    brand.appendChild(dot);
+  }
+
+  /* header: away on the way down, back on the way up */
+  var hdr=document.querySelector('.top'), lastY=window.scrollY, hdrHidden=false;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(Math.abs(y-lastY)<10) return;
+    var goingDown = y>lastY;
+    if(hdr && !RM){
+      if(goingDown && y>innerHeight*0.85 && !hdrHidden){hdrHidden=true;body.classList.add('hdr-hidden');}
+      else if(!goingDown && hdrHidden){hdrHidden=false;body.classList.remove('hdr-hidden');}
+    }
+    lastY=y;
+  },{passive:true});
+
+  /* which section the reader is in */
+  var navLinks=[].slice.call(document.querySelectorAll('.top nav a'));
+  if(navLinks.length && 'IntersectionObserver' in window){
+    var secs=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+    var nio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        navLinks.forEach(function(a){
+          a.classList.toggle('on', a.getAttribute('href')==='#'+en.target.id);
+        });
+      });
+    },{rootMargin:'-46% 0px -50% 0px',threshold:0});
+    secs.forEach(function(s){nio.observe(s)});
+  }
+
+  /* the hero type and copy sink away as the page starts to move */
+  var opType=document.querySelector('.op-type'), opFoot=document.querySelector('.op-foot');
+  if(!RM && (opType||opFoot)){
+    var fadeQueued=false;
+    var fade=function(){
+      fadeQueued=false;
+      var y=window.scrollY, h=innerHeight;
+      if(y>h*1.1) return;
+      var p=Math.min(1,y/(h*0.62));
+      if(opType) opType.style.opacity=(1-p*0.92).toFixed(3);
+      if(opFoot) opFoot.style.opacity=(1-p*0.72).toFixed(3);
+    };
+    window.addEventListener('scroll',function(){ if(!fadeQueued){fadeQueued=true;requestAnimationFrame(fade);} },{passive:true});
+    fade();
+  }
+
+  /* the marquee leans into the scroll, then settles */
+  var marq=document.querySelector('.marq');
+  if(marq && !RM){
+    var lastV=window.scrollY, skew=0, target=0, raf=null;
+    var tick=function(){
+      skew += (target-skew)*0.16; target*=0.85;
+      marq.style.setProperty('--sk', skew.toFixed(2)+'deg');
+      if(Math.abs(skew)>0.03 || Math.abs(target)>0.03){raf=requestAnimationFrame(tick);} else {raf=null;marq.style.setProperty('--sk','0deg');}
+    };
+    window.addEventListener('scroll',function(){
+      var v=window.scrollY, d=v-lastV; lastV=v;
+      target=Math.max(-4.5,Math.min(4.5,d*0.10));
+      if(!raf) raf=requestAnimationFrame(tick);
+    },{passive:true});
+  }
+
+  /* cards tilt under a real pointer */
+  if(FINE && !RM){
+    [].slice.call(document.querySelectorAll('.card')).forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect();
+        var px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+        c.style.transform='perspective(1000px) rotateX('+(-py*4.5).toFixed(2)+'deg) rotateY('+(px*4.5).toFixed(2)+'deg) translateY(-6px)';
+      });
+      c.addEventListener('pointerleave',function(){ c.style.transform=''; });
+    });
+  }
+})();
+
+/* the hero name must always fit its frame, whatever face it wears */
+(function(){
+  function fit(){
+    var words=document.querySelectorAll('.op-type .w');
+    if(!words.length) return;
+    words.forEach(function(w){
+      var i=w.firstElementChild; if(!i) return;
+      i.style.fontSize='';
+      var avail=innerWidth - w.getBoundingClientRect().left - Math.max(8, innerWidth*0.02);
+      var wd=i.getBoundingClientRect().width;
+      if(wd>avail && wd>0){
+        i.style.fontSize=(parseFloat(getComputedStyle(i).fontSize)*(avail/wd)).toFixed(2)+'px';
+      }
+    });
+  }
+  window.__fitHero=fit;
+  fit();
+  addEventListener('resize',function(){clearTimeout(window.__fitT);window.__fitT=setTimeout(fit,120);},{passive:true});
+  if(document.fonts && document.fonts.ready){document.fonts.ready.then(function(){fit();setTimeout(fit,400);});}
+  var lb=document.getElementById('langBtn');
+  if(lb) lb.addEventListener('click',function(){setTimeout(fit,60);setTimeout(fit,500);});
+})();
+
 </script>
 </body>
 </html>

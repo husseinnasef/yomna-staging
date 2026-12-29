@@ -947,6 +947,17 @@ html[lang="ar"] .vo-gh{margin-bottom:14px}
 /* anchor jumps should not park a heading under the fixed header */
 section[id],main{scroll-margin-top:74px}
 html{scroll-padding-top:74px}
+/* RTL had flipped the cut-out to the far side, leaving the backdrop photo showing as a second her */
+html[dir="rtl"] .op-cut{left:0;right:auto;z-index:6}
+html[dir="rtl"] .op-frame{z-index:1}
+html[dir="rtl"] .op-type{z-index:5}
+/* a heading that the page jumps to must clear the fixed header */
+section[id]{scroll-margin-top:84px}
+/* one icon per theme, centred (my display:block had uncovered both) */
+html[data-theme="dark"] #themeBtn .i-sun{display:none}
+html[data-theme="light"] #themeBtn .i-moon{display:none}
+html[data-theme="dark"] #themeBtn .i-moon{display:block}
+html[data-theme="light"] #themeBtn .i-sun{display:block}
 
 </style>
 </head>

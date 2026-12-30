@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
+<script>/* the saved language is applied before the first paint, so an Arabic visitor never
+   sees a frame laid out left-to-right before the script corrects it */
+try{var _yl=localStorage.getItem('ya.lang');if(_yl==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}
+catch(e){}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yomna Ayman · UGC Creator, Model &amp; Voice-over</title>
@@ -1731,7 +1736,7 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
 
 </script>
 
-<!-- build: hero, kashida, UGC level, fade-up, motion two -->
+<!-- build: hero, kashida, UGC level, fade-up, motion two, pre-paint direction -->
 <script>
 /* ===== kashida: the Arabic name is stretched with tatweel to the width of the English name =====
    يُمنى → the width of Yomna, أيمن → the width of Ayman, at every viewport width. The tatweel

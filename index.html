@@ -7,7 +7,7 @@ try{var _yl=localStorage.getItem('ya.lang');if(_yl==='ar'){document.documentElem
 catch(e){}</script>
 
 <meta charset="utf-8">
-<meta name="build" content="20261230T160600Z">
+<meta name="build" content="20261230T174500Z">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yomna Ayman · UGC Creator, Model &amp; Voice-over</title>
 <meta name="description" content="Yomna Ayman is a UGC creator, professional model and voice-over artist. Brand content built from the idea and the script to the shoot and the edit.">
@@ -1109,7 +1109,7 @@ html[lang="ar"] body .op-type .t-ayman{top:calc(16% + 2.1vw)!important}
   .card .cap,.card .tag{transition:transform .5s cubic-bezier(.19,1,.22,1)}
   .card:hover .cap,.card:hover .tag{transform:translateY(-2px)}
   .btn,.fbtn{transition:transform .35s cubic-bezier(.19,1,.22,1),background .3s,color .3s}
-  #cursorLight{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
+  #cursorLight{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:45;
     background:radial-gradient(circle,rgba(196,161,142,.13),rgba(196,161,142,0) 62%);
     transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
   html[data-theme="light"] #cursorLight{background:radial-gradient(circle,rgba(146,107,92,.10),rgba(146,107,92,0) 62%)}
@@ -1222,6 +1222,42 @@ html[data-theme="light"] #thanks .thanks-pic{background:#fffdf9}
 #thanks .thanks-copy .sub{margin:0;max-width:44ch}
 html[lang="ar"] #thanks .thanks-copy .quote{line-height:1.75}
 html[lang="ar"] #thanks .thanks-copy .sub{line-height:1.9;max-width:40ch}
+
+/* ---- hero type: one authoritative rule set, last in the sheet.
+   The three words sit in normal flow so the gaps are tied to the type size, not to the
+   viewport height: the old percentage tops collided on any desktop window shorter than
+   ~1000px. Sizes use min(vw,svh) so a short window shrinks the type instead of stacking it. ---- */
+@media(min-width:900px){
+  html body .op-type{display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    justify-content:flex-start!important;padding-top:clamp(58px,7.5svh,118px)!important}
+  html[lang] body .op-type .w.w{position:relative!important;left:auto!important;top:auto!important;width:max-content!important}
+  html body .op-type .w.t-yomna{font-size:clamp(4.4rem,min(12.4vw,16.5svh),12rem)!important;margin-left:3%!important;margin-top:0!important}
+  html body .op-type .w.t-ayman{font-size:clamp(3.2rem,min(9.7vw,12.9svh),9.4rem)!important;margin-left:5%!important;margin-top:.02em!important}
+  html body .op-type .w.t-third{font-size:clamp(2.8rem,min(8.8vw,11.7svh),8.5rem)!important;margin-left:3%!important;margin-top:.2em!important}
+  html[lang="ar"] body .op-type .w.t-yomna{font-size:clamp(2.8rem,min(7.8vw,10.4svh),6.8rem)!important;margin-left:7%!important;margin-top:0!important}
+  html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(2.2rem,min(6.9vw,9.1svh),5.9rem)!important;margin-left:7%!important;margin-top:.6em!important}
+  html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.9rem,min(5.4vw,7.2svh),4.6rem)!important;margin-left:7%!important;margin-top:.24em!important}
+  html body .op-tick{left:14px!important;top:42%!important;transform-origin:left center!important;transform:rotate(-90deg)!important}
+  html[dir="rtl"] body .op-type{direction:ltr!important}
+}
+/* short desktop windows: the hero copy block is a fixed height, so the type steps down again */
+@media(min-width:900px) and (max-height:800px){
+  html body .op-type{padding-top:clamp(44px,5.6svh,80px)!important}
+  html body .op-type .w.t-yomna{font-size:clamp(4rem,min(12.4vw,15.2svh),11rem)!important}
+  html body .op-type .w.t-ayman{font-size:clamp(3rem,min(9.7vw,11.9svh),8.6rem)!important}
+  html body .op-type .w.t-third{font-size:clamp(2.6rem,min(8.8vw,10.8svh),7.8rem)!important}
+  html[lang="ar"] body .op-type .w.t-yomna{font-size:clamp(2.6rem,min(7.8vw,9.6svh),6.2rem)!important}
+  html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(2rem,min(6.9vw,8.4svh),5.4rem)!important}
+  html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.8rem,min(5.4vw,6.6svh),4.2rem)!important}
+}
+@media(min-width:900px) and (max-height:740px){
+  html body .op-type .w.t-yomna{font-size:clamp(3.6rem,min(11.6vw,13.4svh),9.6rem)!important}
+  html body .op-type .w.t-ayman{font-size:clamp(2.8rem,min(9.1vw,10.5svh),7.6rem)!important}
+  html body .op-type .w.t-third{font-size:clamp(2.4rem,min(8.3vw,9.5svh),7rem)!important}
+  html[lang="ar"] body .op-type .w.t-yomna{font-size:clamp(2.4rem,min(7.4vw,8.6svh),5.6rem)!important}
+  html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(1.9rem,min(6.5vw,7.5svh),4.9rem)!important}
+  html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.7rem,min(5.1vw,5.9svh),3.9rem)!important}
+}
 </style>
 </head>
 <body>
@@ -2026,16 +2062,21 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   /* --- soft light following the cursor --- */
   if(FINE){
     var light=document.createElement('div'); light.id='cursorLight'; document.body.appendChild(light);
-    var lx=0,ly=0,tx=0,ty=0,on=false;
-    addEventListener('pointermove',function(e){
-      tx=e.clientX; ty=e.clientY;
-      if(!on){ on=true; light.style.opacity='1'; lx=tx; ly=ty; }
-    },{passive:true});
-    (function loop(){
-      lx+=(tx-lx)*0.09; ly+=(ty-ly)*0.09;
-      light.style.left=lx+'px'; light.style.top=ly+'px';
-      requestAnimationFrame(loop);
-    })();
+    var px=0,py=0,queued=0;
+    function place(){
+      queued=0;
+      light.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%)';
+    }
+    function follow(e){
+      px=e.clientX; py=e.clientY;
+      if(light.style.opacity!=='1') light.style.opacity='1';
+      if(!queued) queued=requestAnimationFrame(place);
+    }
+    addEventListener('pointermove',follow,{passive:true});
+    addEventListener('pointerdown',follow,{passive:true});
+    addEventListener('pointerenter',function(){ light.style.opacity='1'; });
+    addEventListener('pointerleave',function(){ light.style.opacity='0'; });
+    addEventListener('blur',function(){ light.style.opacity='0'; });
     /* --- magnetic buttons --- */
     document.querySelectorAll('.btn,.fbtn').forEach(function(el){
       el.addEventListener('pointermove',function(e){
@@ -2121,7 +2162,7 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   var st=0;
   addEventListener('scroll',function(){ var now=Date.now(); if(now-st>180){ st=now; requestAnimationFrame(sweep); } },{passive:true});
   addEventListener('error',function(){ document.querySelectorAll('.rv').forEach(reveal); });
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !document.getElementById('cursorLight')){
     var light=document.createElement('div'); light.id='cursorLight'; document.body.appendChild(light);
     var lx=0,ly=0,tx=0,ty=0,on=false;
     addEventListener('pointermove',function(e){ tx=e.clientX; ty=e.clientY;

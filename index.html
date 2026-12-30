@@ -7,7 +7,7 @@ try{var _yl=localStorage.getItem('ya.lang');if(_yl==='ar'){document.documentElem
 catch(e){}</script>
 
 <meta charset="utf-8">
-<meta name="build" content="20261230T174500Z">
+<meta name="build" content="20261230T183500Z">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yomna Ayman · UGC Creator, Model &amp; Voice-over</title>
 <meta name="description" content="Yomna Ayman is a UGC creator, professional model and voice-over artist. Brand content built from the idea and the script to the shoot and the edit.">
@@ -1109,10 +1109,14 @@ html[lang="ar"] body .op-type .t-ayman{top:calc(16% + 2.1vw)!important}
   .card .cap,.card .tag{transition:transform .5s cubic-bezier(.19,1,.22,1)}
   .card:hover .cap,.card:hover .tag{transform:translateY(-2px)}
   .btn,.fbtn{transition:transform .35s cubic-bezier(.19,1,.22,1),background .3s,color .3s}
-  #cursorLight{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:45;
-    background:radial-gradient(circle,rgba(196,161,142,.13),rgba(196,161,142,0) 62%);
-    transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
-  html[data-theme="light"] #cursorLight{background:radial-gradient(circle,rgba(146,107,92,.10),rgba(146,107,92,0) 62%)}
+  #cursorLight{position:fixed;left:0;top:0;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:45;
+    will-change:transform;transform:translate3d(-999px,-999px,0);
+    background:
+      radial-gradient(circle closest-side,rgba(255,236,214,.075) 0%,rgba(240,205,175,.062) 18%,rgba(214,178,156,.045) 34%,rgba(196,161,142,.028) 52%,rgba(196,161,142,.012) 70%,rgba(196,161,142,.004) 86%,rgba(196,161,142,0) 100%);
+    mix-blend-mode:screen;opacity:0;transition:opacity .45s ease}
+  html[data-theme="light"] #cursorLight{mix-blend-mode:multiply;
+    background:
+      radial-gradient(circle closest-side,rgba(255,247,236,.55) 0%,rgba(253,244,232,.42) 20%,rgba(246,236,224,.26) 40%,rgba(240,229,216,.14) 60%,rgba(240,229,216,.05) 80%,rgba(240,229,216,0) 100%)}
 }
 .glow{animation:ambDrift 22s ease-in-out infinite alternate}
 @keyframes ambDrift{from{transform:translate(-52%,-54%) scale(1)}to{transform:translate(-48%,-46%) scale(1.08)}}
@@ -1156,9 +1160,7 @@ html[data-theme="light"] #home .op-stage{background:#17120f}
   .card:hover{transform:translateY(-14px)}
   .card:hover .shot img,.card:hover img{transform:scale(1.12)}
   .card:hover .cap,.card:hover .tag{transform:translateY(-5px)}
-  #cursorLight{width:620px;height:620px;
-    background:radial-gradient(circle,rgba(214,178,156,.26),rgba(214,178,156,0) 64%)}
-  html[data-theme="light"] #cursorLight{background:radial-gradient(circle,rgba(146,107,92,.20),rgba(146,107,92,0) 64%)}
+  #cursorLight{width:720px;height:720px}
 }
 /* (old reduce-motion block removed: motion now plays for everyone) */
 
@@ -1235,8 +1237,8 @@ html[lang="ar"] #thanks .thanks-copy .sub{line-height:1.9;max-width:40ch}
   html body .op-type .w.t-ayman{font-size:clamp(3.2rem,min(9.7vw,12.9svh),9.4rem)!important;margin-left:5%!important;margin-top:.02em!important}
   html body .op-type .w.t-third{font-size:clamp(2.8rem,min(8.8vw,11.7svh),8.5rem)!important;margin-left:3%!important;margin-top:.2em!important}
   html[lang="ar"] body .op-type .w.t-yomna{font-size:clamp(2.8rem,min(7.8vw,10.4svh),6.8rem)!important;margin-left:7%!important;margin-top:0!important}
-  html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(2.2rem,min(6.9vw,9.1svh),5.9rem)!important;margin-left:7%!important;margin-top:.6em!important}
-  html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.9rem,min(5.4vw,7.2svh),4.6rem)!important;margin-left:7%!important;margin-top:.24em!important}
+  html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(2.2rem,min(6.9vw,9.1svh),5.9rem)!important;margin-left:7%!important;margin-top:.8em!important}
+  html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.9rem,min(5.4vw,7.2svh),4.6rem)!important;margin-left:7%!important;margin-top:.42em!important}
   html body .op-tick{left:14px!important;top:42%!important;transform-origin:left center!important;transform:rotate(-90deg)!important}
   html[dir="rtl"] body .op-type{direction:ltr!important}
 }
@@ -1258,6 +1260,14 @@ html[lang="ar"] #thanks .thanks-copy .sub{line-height:1.9;max-width:40ch}
   html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(1.9rem,min(6.5vw,7.5svh),4.9rem)!important}
   html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.7rem,min(5.1vw,5.9svh),3.9rem)!important}
 }
+/* Arabic needs more leading than the Latin serif at the same size: the descenders of one line
+   were landing on the ascenders of the next in the About paragraph and the section copy */
+html[lang="ar"] .quote{line-height:2.25}
+html[lang="ar"] .sub{line-height:1.9}
+html[lang="ar"] .svc p{line-height:1.8}
+html[lang="ar"] .shead p{line-height:1.85}
+html[lang="ar"] .op-lede{line-height:1.85}
+html[lang="ar"] #thanks .sub{line-height:1.95}
 </style>
 </head>
 <body>
@@ -2062,21 +2072,29 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   /* --- soft light following the cursor --- */
   if(FINE){
     var light=document.createElement('div'); light.id='cursorLight'; document.body.appendChild(light);
-    var px=0,py=0,queued=0;
+    var px=0,py=0,queued=0,seen=false;
+    function ensure(){ if(!light.isConnected) document.body.appendChild(light); }
     function place(){
       queued=0;
+      ensure();
       light.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%)';
     }
     function follow(e){
       px=e.clientX; py=e.clientY;
-      if(light.style.opacity!=='1') light.style.opacity='1';
+      ensure();
+      if(!seen){ seen=true; light.style.transition='none'; light.style.opacity='1'; place(); setTimeout(function(){ light.style.transition=''; },60); return; }
       if(!queued) queued=requestAnimationFrame(place);
     }
+    addEventListener('pointerrawupdate',follow,{passive:true});
     addEventListener('pointermove',follow,{passive:true});
     addEventListener('pointerdown',follow,{passive:true});
-    addEventListener('pointerenter',function(){ light.style.opacity='1'; });
+    addEventListener('pointerenter',function(){ if(seen) light.style.opacity='1'; });
     addEventListener('pointerleave',function(){ light.style.opacity='0'; });
     addEventListener('blur',function(){ light.style.opacity='0'; });
+    /* the language and theme switches re-apply attributes on <html>; re-assert the light if anything
+       detached it or left a stale transform behind */
+    new MutationObserver(function(){ ensure(); if(seen){ light.style.opacity='1'; if(!queued) queued=requestAnimationFrame(place); } })
+      .observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','data-theme']});
     /* --- magnetic buttons --- */
     document.querySelectorAll('.btn,.fbtn').forEach(function(el){
       el.addEventListener('pointermove',function(e){

@@ -7,7 +7,7 @@ try{var _yl=localStorage.getItem('ya.lang');if(_yl==='ar'){document.documentElem
 catch(e){}</script>
 
 <meta charset="utf-8">
-<meta name="build" content="20261230T031741Z">
+<meta name="build" content="20261230T120651Z">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yomna Ayman · UGC Creator, Model &amp; Voice-over</title>
 <meta name="description" content="Yomna Ayman is a UGC creator, professional model and voice-over artist. Brand content built from the idea and the script to the shoot and the edit.">
@@ -1208,6 +1208,17 @@ html body .op-frame{transform:translateX(-50%)!important}
   @keyframes lineIn{to{opacity:1;transform:none}}
   .op-badge .ring{animation:pulseRing 2.9s ease-out infinite!important}
 }
+
+/* closing thank-you */
+#thanks .thanks{display:grid;gap:clamp(22px,4vw,46px);align-items:center}
+@media(min-width:860px){#thanks .thanks{grid-template-columns:.8fr 1fr}}
+#thanks .thanks-pic{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--card-line);background:var(--ink-2);box-shadow:var(--shadow)}
+html[data-theme="light"] #thanks .thanks-pic{background:#fffdf9}
+#thanks .thanks-pic img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 26%}
+#thanks .thanks-copy .quote{margin-bottom:14px;text-wrap:balance}
+#thanks .thanks-copy .sub{margin:0;max-width:44ch}
+html[lang="ar"] #thanks .thanks-copy .quote{line-height:1.75}
+html[lang="ar"] #thanks .thanks-copy .sub{line-height:1.9;max-width:40ch}
 </style>
 </head>
 <body>
@@ -1352,6 +1363,19 @@ html body .op-frame{transform:translateX(-50%)!important}
     <div class="links" id="links"></div>
   </div>
 </section>
+
+<section id="thanks">
+  <div class="shead"><h2 data-ar="شكر خاص لبابا" data-en="Thank you, Dad">Thank you, Dad</h2><span class="rule"></span></div>
+  <div class="thanks">
+    <figure class="thanks-pic rv">
+      <img src="assets/ph/dad.jpg" alt="Yomna with her father" data-alt-en="Yomna with her father" data-alt-ar="يُمنى ووالدها" width="900" height="1600">
+    </figure>
+    <div class="thanks-copy rv">
+      <p class="quote" data-ar="كل حاجة في الصفحة دي سببها إنت." data-en="Everything on this page is here because of you.">Everything on this page is here because of you.</p>
+      <p class="sub" data-ar="إنت اللي خلاني أبدأ، وإنت اللي خلاني أكمل. شكرًا ليك من أول سطر لآخر سطر." data-en="You were the reason I started, and the reason I kept going. Thank you, from the first line to the last.">You were the reason I started, and the reason I kept going. Thank you, from the first line to the last.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -1378,12 +1402,18 @@ const SVC=[
  {ic:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>', ar:['ستوديو جاهز','أحدث المعدات في البيت، عشان التصوير ما يتأجلش عشان مكان.'], en:['A ready studio','The latest gear at home, so a shoot never waits on a location.']}
 ];
 const WORK=[
+ {id:'p1',kind:'photo',src:'assets/ph/p1.jpg',cat:'life',tag:'LIFESTYLE',ar:'عيد ميلادي: تورتة وبالونات 🎂',en:'Birthday girl: cake and balloons 🎂'},
+ {id:'p2',kind:'photo',src:'assets/ph/p2.jpg',cat:'life',tag:'LIFESTYLE',ar:'لقطة تانية من عيد ميلادي 🎂',en:'One more from the birthday 🎂'},
+ {id:'p3',kind:'photo',src:'assets/ph/p3.jpg',cat:'life',tag:'LIFESTYLE',ar:'سيلفي بالليل 🤍',en:'A night-out selfie 🤍'},
+ {id:'p4',kind:'photo',src:'assets/ph/p4.jpg',cat:'life',tag:'LIFESTYLE',ar:'ورد ومشوار بالعربية وورد 🌹',en:'Roses, a car ride, roses 🌹'},
+ {id:'p5',kind:'photo',src:'assets/ph/p5.jpg',cat:'fashion',tag:'FASHION',ar:'جاكيت جينز وبنطلون جينز 🤍',en:'Denim jacket and jeans 🤍'},
+ {id:'p6',kind:'photo',src:'assets/ph/p6.jpg',cat:'fashion',tag:'FASHION',ar:'دانتيل أسود وقت الغروب 🌅',en:'Black lace at sunset 🌅'},
+ {id:'p7',kind:'photo',src:'assets/ph/p7.jpg',cat:'fashion',tag:'FASHION',ar:'فستان أخضر بكشكشة 💚',en:'A green ruffled dress 💚'},
  {id:'Dfm0HUSoPxu',cat:'ugc',tag:'UGC · SKINCARE',ar:'روتين عنايتي ببشرتي مع منتجات Kiara 🩷',en:'My skincare routine with Kiara products 🩷'},
  {id:'Dfkaj0FIKz1',cat:'ugc',tag:'UGC · RETAIL',ar:'رجعنا نكمل جولتنا في بازار لميس 😍🛍️',en:'Back to Bazar Lamis for part two 😍🛍️'},
  {id:'Dfhm5xgIOGY',cat:'ugc',tag:'UGC · RETAIL',ar:'يوم جديد وجولة جديدة من يوميات يُمنى في بازار لميس ✨',en:'A new day, a new tour through Bazar Lamis ✨'},
- {id:'C8PM2Beo7GD',cat:'fashion',tag:'FASHION',ar:'هل الخمار بيكبّر في الشكل؟ الإجابة آه — بس بيكبّرك في نظر ربنا ✨',en:'Does the khimar make you look bigger? Yes — and bigger in God’s eyes ✨'},
- {id:'DgxWxH2IG69',cat:'life',tag:'LIFESTYLE',ar:'إنت أفضل صديق لنفسك 🤍',en:'You’re your own best friend 🤍'},
- {id:'DfX2drYohPo',cat:'life',tag:'LIFESTYLE',ar:'تستاهل عمري كله 🩷',en:'You deserve my whole life 🩷'}
+ {id:'punto',cat:'fashion',tag:'UGC · FASHION',ar:'بجرب قطع بونتو ستور: البطاطين وبعدين الهوديز 🩷',en:'A Punto store try-on: bedding, then the hoodies 🩷'},
+ {id:'DgxWxH2IG69',cat:'life',tag:'LIFESTYLE',ar:'إنت أفضل صديق لنفسك 🤍',en:'You’re your own best friend 🤍'}
 ];
 const AUDIOS=[];
 const VOV=[
@@ -1414,12 +1444,12 @@ const MW=['UGC','بيوتي','FASHION','لايف ستايل','PRODUCT','فويس
 // services
 $('#svcGrid').innerHTML=SVC.map(s=>`<article class="svc rv"><i><svg viewBox="0 0 24 24">${s.ic}</svg></i><h3 data-ar="${s.ar[0]}" data-en="${s.en[0]}">${s.ar[0]}</h3><p data-ar="${s.ar[1]}" data-en="${s.en[1]}">${s.ar[1]}</p></article>`).join('');
 
-const TAG_AR={'UGC · SKINCARE':'UGC · سكين كير','UGC · RETAIL':'UGC · تجزئة','FASHION':'فاشون','LIFESTYLE':'لايف ستايل','VOICE-OVER':'فويس أوفر'};
+const TAG_AR={'UGC · SKINCARE':'UGC · سكين كير','UGC · RETAIL':'UGC · تجزئة','UGC · FASHION':'UGC · فاشون','FASHION':'فاشون','LIFESTYLE':'لايف ستايل','VOICE-OVER':'فويس أوفر'};
 
 // work
-$('#workGrid').innerHTML=WORK.map(w=>`<article class="card rv" data-cat="${w.cat}" data-id="${w.id}" tabindex="0">
-  <div class="shot"><img loading="lazy" decoding="async" src="assets/poster/${w.id}.jpg" alt="${w.en}" data-alt-en="${w.en}" data-alt-ar="${w.ar}" width="720" height="1280">
-  <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+$('#workGrid').innerHTML=WORK.map(w=>`<article class="card rv" data-cat="${w.cat}" data-id="${w.id}"${w.kind==='photo'?' data-kind="photo"':''} tabindex="0">
+  <div class="shot"><img loading="lazy" decoding="async" src="${w.src||('assets/poster/'+w.id+'.jpg')}" alt="${w.en}" data-alt-en="${w.en}" data-alt-ar="${w.ar}" width="720" height="1280">
+  ${w.kind==='photo'?'':'<div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>'}</div>
   <div class="meta"><span class="tag" data-ar="${TAG_AR[w.tag]||w.tag}" data-en="${w.tag}">${w.tag}</span><p class="cap" data-ar="${w.ar}" data-en="${w.en}">${w.ar}</p></div>
 </article>`).join('');
 
@@ -1477,6 +1507,10 @@ function flipTheme(x,y){
 }
 if(tb)tb.onclick=()=>{const b=tb.getBoundingClientRect();flipTheme(b.left+b.width/2,b.top+b.height/2);};
 
+
+// filters: hide a pill whose category has no cards
+document.querySelectorAll('#filters .fbtn').forEach(function(b){var f=b.dataset.f;if(f!=='all'&&!WORK.some(function(w){return w.cat===f;}))b.remove();});
+
 // filters
 $('#filters').addEventListener('click',e=>{
   const b=e.target.closest('.fbtn'); if(!b)return;
@@ -1489,14 +1523,15 @@ $('#filters').addEventListener('click',e=>{
 const modal=$('#modal'), mv=$('#mVideo'), mi=$('#mImg'), mc=$('#mCap');
 function videoSrc(id){if(id.indexOf('vo/')===0)return 'assets/'+id+'.mp4';if(VOV.some(v=>v.id===id))return 'assets/vo/'+id+'.mp4';return 'assets/v/clip-'+id+'.mp4';}
 function openVideo(id,cap){mi.style.display='none';mv.style.display='block';mv.src=videoSrc(id);mc.textContent=cap;modal.classList.add('on');mv.play().catch(()=>{});}
-function openImg(src){mv.pause();mv.removeAttribute('src');mv.style.display='none';mi.style.display='block';mi.src=src;mc.textContent='';modal.classList.add('on');}
+function openImg(src,cap){mv.pause();mv.removeAttribute('src');mv.style.display='none';mi.style.display='block';mi.src=src;mc.textContent=cap||'';modal.classList.add('on');}
 function closeModal(){modal.classList.remove('on');mv.pause();mv.removeAttribute('src');try{mv.load()}catch(e){}mi.removeAttribute('src');mv.style.display='block';mi.style.display='none';}
 $('#mClose').onclick=closeModal;
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 $('#workGrid').addEventListener('click',e=>{
   const c=e.target.closest('.card'); if(!c)return;
-  const w=WORK.find(x=>x.id===c.dataset.id); openVideo(w.id, w[LANG]);
+  const w=WORK.find(x=>x.id===c.dataset.id);
+  if(w&&w.kind==='photo'){openImg(w.src, w[LANG]);}else{openVideo(w.id, w[LANG]);}
 });
 $('#gal').addEventListener('click',e=>{const f=e.target.closest('figure'); if(f)openImg(f.querySelector('img').dataset.full)});
 document.addEventListener('keydown',e=>{
@@ -1505,7 +1540,7 @@ document.addEventListener('keydown',e=>{
   if(el.classList.contains('card')){
     e.preventDefault();
     if(el.dataset.vo){const v=VOV.find(x=>x.id===el.dataset.vo); if(v)openVideo(v.id,v[LANG]);}
-    else {const w=WORK.find(x=>x.id===el.dataset.id); if(w)openVideo(w.id,w[LANG]);}
+    else {const w=WORK.find(x=>x.id===el.dataset.id); if(w){w.kind==='photo'?openImg(w.src,w[LANG]):openVideo(w.id,w[LANG]);}}
   } else if(el.tagName==='FIGURE'){
     e.preventDefault(); const im=el.querySelector('img'); if(im)openImg(im.dataset.full);
   }
@@ -1758,7 +1793,15 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
     if(c){
       var vis=[].slice.call(document.querySelectorAll('#workGrid .card:not(.hide)'));
       var ws=vis.map(function(el){return WORK.filter(function(x){return x.id===el.dataset.id})[0]}).filter(Boolean);
-      var i=vis.indexOf(c); set(ws, i<0?0:i, 'video'); return;
+      var i=vis.indexOf(c); var cur=ws[i];
+      if(cur&&cur.kind==='photo'){
+        var photos=ws.filter(function(x){return x.kind==='photo';});
+        set(photos.map(function(x){return x.src;}), Math.max(0,photos.indexOf(cur)), 'img');
+      } else {
+        var vids=ws.filter(function(x){return x.kind!=='photo';});
+        set(vids, Math.max(0,vids.indexOf(cur)), 'video');
+      }
+      return;
     }
     var f=closest('#gal figure');
     if(f){

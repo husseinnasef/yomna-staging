@@ -7,7 +7,7 @@ try{var _yl=localStorage.getItem('ya.lang');if(_yl==='ar'){document.documentElem
 catch(e){}</script>
 
 <meta charset="utf-8">
-<meta name="build" content="20261230T184500Z">
+<meta name="build" content="20261230T190500Z">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yomna Ayman · UGC Creator, Model &amp; Voice-over</title>
 <meta name="description" content="Yomna Ayman is a UGC creator, professional model and voice-over artist. Brand content built from the idea and the script to the shoot and the edit.">
@@ -462,8 +462,8 @@ html[lang="ar"] li,html[lang="ar"] b,html[lang="ar"] em,html[lang="ar"] small,
 html[lang="ar"] figcaption{letter-spacing:0}
 /* the header sits on the photo at the top: always light there */
 body.at-top .top .brand,body.at-top .top nav a,
-html[data-theme="light"] body.at-top .top .brand,html[data-theme="light"] body.at-top .top nav a{color:#fbf4ea}
-html[data-theme="light"] body.at-top .top .ntool{color:#fbf4ea;border-color:rgba(255,255,255,.34)}
+html[data-theme="light"] body.at-top .top .brand,html[data-theme="light"] body.at-top .top nav a{color:#1b1512}
+html[data-theme="light"] body.at-top .top .ntool{color:#1b1512;border-color:rgba(27,21,18,.24)}
 @media(min-width:900px){
   .op-foot{max-width:760px;padding:0 clamp(28px,6vw,72px) clamp(30px,5vh,54px)}
   .op-kicker{font-size:.66rem;letter-spacing:.28em;margin-bottom:12px}
@@ -1268,6 +1268,45 @@ html[lang="ar"] .svc p{line-height:1.8}
 html[lang="ar"] .shead p{line-height:1.85}
 html[lang="ar"] .op-lede{line-height:1.85}
 html[lang="ar"] #thanks .sub{line-height:1.95}
+/* ---- Arabic glyph clearance: Aref Ruqaa and the Arabic display faces have deep descenders
+   (ى, ن, م tails, hamza below) that fall outside the line box. Every box that clips had to be
+   opened up so no tail is cut, in both languages, at every width. ---- */
+html[lang="ar"] .shead h2{clip-path:none!important}
+html[lang="ar"] .shead.rvh h2,html[lang="ar"] .shead.rvh.in h2{clip-path:none!important}
+html[lang="ar"] .card .cap{min-height:4.15em;max-height:4.15em;line-height:1.6;padding-bottom:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[lang="ar"] .btn.primary,html[lang="ar"] .btn{overflow:visible;line-height:1.9;padding-block:10px}
+html[lang="ar"] .marq{padding-block:18px}
+
+/* ---- light theme reaches the hero: the photograph stays, but the frame, the scrim and the
+   copy invert so flipping the theme is visible without scrolling ---- */
+html[data-theme="light"] #home.opening{background:#f7f1e8}
+html[data-theme="light"] #home .op-stage{background:#f7f1e8}
+html[data-theme="light"] #home .op-photo{filter:brightness(1.04) saturate(.92) contrast(.98)}
+html[data-theme="light"] #home .op-scrim{background:linear-gradient(to bottom,rgba(247,241,232,.90) 0%,rgba(247,241,232,.42) 26%,rgba(247,241,232,.06) 52%,rgba(247,241,232,.40) 78%,rgba(247,241,232,.92) 100%)}
+html[data-theme="light"] #home::after{background:linear-gradient(to top,rgba(247,241,232,.80) 0%,rgba(247,241,232,.62) 30%,rgba(247,241,232,.34) 56%,rgba(247,241,232,.08) 80%,rgba(247,241,232,0) 100%)}
+html[data-theme="light"] #home .op-foot,html[data-theme="light"] #home .op-foot *{color:#1b1512}
+html[data-theme="light"] #home .op-kicker::before{background:var(--wine)}
+html[data-theme="light"] #home .op-type,html[data-theme="light"] #home .op-type *{color:#241a15;text-shadow:0 2px 24px rgba(255,255,255,.55)}
+html[data-theme="light"] #home .t-ayman{color:transparent;-webkit-text-stroke:1.7px rgba(36,26,21,.9)}
+html[data-theme="light"] #home .t-third{color:var(--wine)}
+html[data-theme="light"] #home .op-tick{color:rgba(36,26,21,.75)}
+html[data-theme="light"] #home .btn.ghost{color:#1b1512;border-color:rgba(27,21,18,.35);background:rgba(255,255,255,.55)}
+html[data-theme="light"] #home .op-social a{color:#1b1512;border-color:rgba(27,21,18,.2);background:rgba(255,255,255,.6)}
+/* ---- smoothness: the two full-viewport effects that repainted on every scroll frame ---- */
+.grain{mix-blend-mode:normal!important;opacity:.035!important}
+.glow{animation:none!important;transform:translate(-50%,-54%) scale(1.02)}
+.op-photo,.op-cut{will-change:auto}
+html[data-theme="light"] .top a,html[data-theme="light"] .top .brand,html[data-theme="light"] .top button{color:#1b1512}
+html[data-theme="light"] .top{border-bottom-color:rgba(27,21,18,.10)}
+html[data-theme="light"] .top .ntool{border-color:rgba(27,21,18,.22);background:rgba(255,255,255,.55)}
+/* light theme hero: small type that was cream on cream */
+html[data-theme="light"] #home .op-kicker{color:rgba(27,21,18,.62)}
+html[data-theme="light"] #home .op-tick{color:rgba(27,21,18,.55);text-shadow:none}
+html[data-theme="light"] #home .op-badge{color:#1b1512}
+html[data-theme="light"] #home .op-badge .ring{border-color:rgba(27,21,18,.30)}
+html[data-theme="light"] #home .op-social a{color:#1b1512!important;border-color:rgba(27,21,18,.24);background:rgba(255,255,255,.7)}
+html[data-theme="light"] #home .btn.primary{background:var(--wine);color:#fbf4ea}
 </style>
 </head>
 <body>

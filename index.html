@@ -1452,7 +1452,7 @@ $('#workGrid').innerHTML=WORK.map(w=>`<article class="card rv" data-cat="${w.cat
 // gallery
 const shapes=[];
 const GALDIM={'09':[960,1200],'16':[960,1200],'03':[960,1200],'04':[960,1200],'05':[960,1200],'12':[960,1200],'10':[900,1200],'11':[1080,1080],'15':[738,923],'ph/p1':[720,1280],'ph/p2':[720,1280],'ph/p3':[720,1280],'ph/p4':[720,1280],'ph/p5':[720,1280],'ph/p6':[720,1280],'ph/p7':[720,1280]};
-$('#gal').innerHTML=GAL.map((n,i)=>`<figure class="rv ${shapes[i]||''}" tabindex="0" role="button" aria-label="Open photo ${i+1}"><img loading="${i<2?'eager':'lazy'}" decoding="async" src="assets/p/${n}.jpg" width="${GALDIM[n][0]}" height="${GALDIM[n][1]}" alt="Yomna Ayman" data-alt-en="Yomna Ayman" data-alt-ar="يُمنى أيمن" data-full="assets/p/${n}.jpg"></figure>`).join('');
+$('#gal').innerHTML=GAL.map((n,i)=>`<figure class="rv ${shapes[i]||''}" tabindex="0" role="button" aria-label="Open photo ${i+1}"><img loading="${i<2?'eager':'lazy'}" decoding="async" src="assets/${n.includes('/')?n:'p/'+n}.jpg" width="${GALDIM[n][0]}" height="${GALDIM[n][1]}" alt="Yomna Ayman" data-alt-en="Yomna Ayman" data-alt-ar="يُمنى أيمن" data-full="assets/${n.includes('/')?n:'p/'+n}.jpg"></figure>`).join('');
 $('#gal').querySelectorAll('figure').forEach((f,i)=>{if(i>=9)f.querySelector('img').style.objectPosition='50% 24%';});
 
 // voice-over

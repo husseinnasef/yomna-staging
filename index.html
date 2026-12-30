@@ -1199,8 +1199,13 @@ html body .op-frame{transform:translateX(-50%)!important}
 @media(prefers-reduced-motion:reduce){.op-badge .ring{animation:pulseRing 2.9s ease-out infinite}}
 
 @media(prefers-reduced-motion:reduce){
-  .op-type .w>i{clip-path:inset(0 0 108% 0)!important;transform:translateY(.42em)!important;opacity:0!important;
-    animation:riseIn2 .95s cubic-bezier(.19,1,.22,1) forwards!important}
+  /* the site's reduce-motion rule pins the name glyphs with !important, so under that setting
+     the entrance runs on the line containers instead, which nothing else claims */
+  .op-type .w{opacity:0;transform:translateY(30px);animation:lineIn .9s cubic-bezier(.19,1,.22,1) forwards!important}
+  .op-type .w:nth-of-type(2){animation-delay:.15s!important}
+  .op-type .w:nth-of-type(3){animation-delay:.3s!important}
+  .op-foot{opacity:0;transform:translateY(26px);animation:lineIn .8s cubic-bezier(.19,1,.22,1) .18s forwards!important}
+  @keyframes lineIn{to{opacity:1;transform:none}}
   .op-badge .ring{animation:pulseRing 2.9s ease-out infinite!important}
 }
 </style>

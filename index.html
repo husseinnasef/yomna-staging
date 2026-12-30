@@ -1072,6 +1072,52 @@ html[lang="ar"] body .op-type .t-ayman{top:calc(16% + 2.1vw)!important}
   html[lang="ar"] body .op-type .t-third{
     top:max(41.5%, calc(28.5% + 1px + 1.16 * clamp(3.24rem, 9.45vw, 9rem) + 12px))!important}
 }
+/* ===== desktop Arabic hero: level with the English, same UGC row =====
+   Alexandria's descenders need more room than Anton's caps, so at desktop the Arabic name is
+   set slightly smaller and the two lines are pulled up: that lets UGC sit at exactly the same
+   y in both languages, with no collision and no stray gap. */
+@media(min-width:900px){
+  html[lang="ar"] body .op-type .t-yomna{font-size:calc(clamp(4.5rem, 12.15vw, 11.7rem) * .88)!important;top:5.5%!important}
+  html[lang="ar"] body .op-type .t-ayman{font-size:calc(clamp(3.24rem, 9.45vw, 9rem) * .88)!important;top:25.2%!important}
+  html[lang="ar"] body .op-type .t-third{top:41.5%!important}
+}
+/* ===== mobile: a scrim under the hero copy so the paragraph never sits on her arm ===== */
+@media(max-width:899px){
+  .op-foot::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:150%;z-index:-1;pointer-events:none;
+    background:linear-gradient(to top,rgba(10,8,7,.86) 0%,rgba(10,8,7,.72) 26%,rgba(10,8,7,.38) 52%,rgba(10,8,7,0) 100%)}
+  /* the hero photo is dark in both themes and the copy is cream in both, so the scrim is
+     always dark: a light one would erase the text in the light theme */
+  html[data-theme="light"] .op-foot::before{
+    background:linear-gradient(to top,rgba(10,8,7,.86) 0%,rgba(10,8,7,.72) 26%,rgba(10,8,7,.38) 52%,rgba(10,8,7,0) 100%)}
+}
+/* ===== more motion: card hover, cursor light, ambient drift, gallery open ===== */
+@media (hover:hover) and (pointer:fine){
+  .card{transition:transform .45s cubic-bezier(.19,1,.22,1),box-shadow .45s cubic-bezier(.19,1,.22,1)}
+  .card:hover{transform:translateY(-6px)}
+  .card .shot img,.card img{transition:transform .8s cubic-bezier(.19,1,.22,1)}
+  .card:hover .shot img,.card:hover img{transform:scale(1.05)}
+  .card .cap,.card .tag{transition:transform .5s cubic-bezier(.19,1,.22,1)}
+  .card:hover .cap,.card:hover .tag{transform:translateY(-2px)}
+  .btn,.fbtn{transition:transform .35s cubic-bezier(.19,1,.22,1),background .3s,color .3s}
+  #cursorLight{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
+    background:radial-gradient(circle,rgba(196,161,142,.13),rgba(196,161,142,0) 62%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
+  html[data-theme="light"] #cursorLight{background:radial-gradient(circle,rgba(146,107,92,.10),rgba(146,107,92,0) 62%)}
+}
+.glow{animation:ambDrift 22s ease-in-out infinite alternate}
+@keyframes ambDrift{from{transform:translate(-52%,-54%) scale(1)}to{transform:translate(-48%,-46%) scale(1.08)}}
+#modal .inner{transition:transform .5s cubic-bezier(.19,1,.22,1),opacity .45s,filter .5s}
+@media(prefers-reduced-motion:reduce){
+  #cursorLight{display:none}
+  .glow{animation:none}
+  .card:hover{transform:none}
+  .card:hover img{transform:none}
+}
+/* the hero photo is a dark image in both themes: in the light theme the section behind it
+   was painting the page cream, which showed through the cut-out and split the hero in two */
+html[data-theme="light"] #home.opening{background:#17120f}
+html[data-theme="light"] #home .op-stage{background:#17120f}
 
 </style>
 </head>
@@ -1685,7 +1731,7 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
 
 </script>
 
-<!-- build: hero restored, arabic Alexandria 900 + UGC locked + kashida + fade-up -->
+<!-- build: hero, kashida, UGC level, fade-up, motion two -->
 <script>
 /* ===== kashida: the Arabic name is stretched with tatweel to the width of the English name =====
    يُمنى → the width of Yomna, أيمن → the width of Ayman, at every viewport width. The tatweel
@@ -1712,14 +1758,16 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
     el.dataset.fitw=String(Math.round(target*100)/100);
     var cur=measure();
     if(cur>=target-0.5){ el.textContent=build(line.segs,counts); return; }
+    /* the stretch is capped: a word stretched too far reads as spaced-out letters */
+    var cap=Math.min(target, cur*1.2), perGap=2;
     var t=0, last=-1, guard=0;
-    while(cur<target-0.5 && guard++<80){
+    while(cur<cap-0.5 && guard++<80 && counts[allowed[t%allowed.length]]<perGap){
       last=allowed[t%allowed.length]; t++;
       counts[last]++; cur=measure();
     }
-    if(last>=0 && cur>target+1){
+    if(last>=0 && cur>cap+1){
       counts[last]--; var back=measure();
-      if(Math.abs(back-target)<=Math.abs(cur-target)) cur=back; else { counts[last]++; measure(); }
+      if(Math.abs(back-cap)<=Math.abs(cur-cap)) cur=back; else { counts[last]++; measure(); }
     }
     el.textContent=build(line.segs,counts);
   }
@@ -1811,6 +1859,73 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   /* if anything at all throws later, nothing may be left hidden */
   addEventListener('error',function(){ document.querySelectorAll('.rv').forEach(reveal); });
   document.querySelectorAll('#modal .rv').forEach(reveal);
+})();
+</script>
+<script>
+/* ===== motion layer two: parallax, cursor light, magnetic buttons =====
+   All of it is transform-only, driven by rAF, and switched off entirely for reduced motion
+   and for coarse pointers. Nothing here can hide content: the worst case is a missing effect. */
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion: reduce)');
+  if(RM.matches) return;
+  var FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* --- parallax on section imagery --- */
+  var pxs=[];
+  function collect(){
+    pxs=[];
+    document.querySelectorAll('#gal figure img, .card .shot img, #about .pic img, .svc img').forEach(function(img){
+      pxs.push(img);
+    });
+  }
+  collect();
+  var pRun=false;
+  function pTick(){
+    pRun=false;
+    var vh=innerHeight;
+    for(var i=0;i<pxs.length;i++){
+      var img=pxs[i], r=img.getBoundingClientRect();
+      if(r.bottom<-200||r.top>vh+200) continue;
+      var c=(r.top+r.height/2-vh/2)/vh;           /* -1 above, +1 below */
+      var d=Math.max(-1,Math.min(1,c));
+      img.style.transform='translate3d(0,'+(d*-16).toFixed(1)+'px,0) scale(1.06)';
+    }
+  }
+  addEventListener('scroll',function(){ if(!pRun){pRun=true;requestAnimationFrame(pTick);} },{passive:true});
+  addEventListener('resize',function(){ collect(); pTick(); });
+  pTick();
+  /* --- soft light following the cursor --- */
+  if(FINE){
+    var light=document.createElement('div'); light.id='cursorLight'; document.body.appendChild(light);
+    var lx=0,ly=0,tx=0,ty=0,on=false;
+    addEventListener('pointermove',function(e){
+      tx=e.clientX; ty=e.clientY;
+      if(!on){ on=true; light.style.opacity='1'; lx=tx; ly=ty; }
+    },{passive:true});
+    (function loop(){
+      lx+=(tx-lx)*0.09; ly+=(ty-ly)*0.09;
+      light.style.left=lx+'px'; light.style.top=ly+'px';
+      requestAnimationFrame(loop);
+    })();
+    /* --- magnetic buttons --- */
+    document.querySelectorAll('.btn,.fbtn').forEach(function(el){
+      el.addEventListener('pointermove',function(e){
+        var r=el.getBoundingClientRect();
+        var dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height;
+        el.style.transform='translate('+(dx*4).toFixed(1)+'px,'+(dy*3).toFixed(1)+'px)';
+      });
+      el.addEventListener('pointerleave',function(){ el.style.transform=''; });
+    });
+  }
+  /* --- gallery opens with a soft scale + blur --- */
+  var modal=document.querySelector('#modal'), inner=modal?modal.querySelector('.inner'):null;
+  if(modal&&inner){
+    var mo=new MutationObserver(function(){
+      var open=getComputedStyle(modal).visibility==='visible'&&modal.classList.contains('on');
+      inner.style.transform=open?'none':'scale(.965)';
+      inner.style.filter=open?'none':'blur(6px)';
+    });
+    mo.observe(modal,{attributes:true,attributeFilter:['class','style']});
+  }
 })();
 </script>
 
